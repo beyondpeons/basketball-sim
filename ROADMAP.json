@@ -13,7 +13,7 @@
   "items": [
     {
       "id": "warriors-73-9",
-      "status": "todo",
+      "status": "done",
       "title": "73-9 challenge: a near-exact copy of hoopsmatic's 73-9 game",
       "details": "Copy hoopsmatic.com's 73-9 game almost exactly (see owner_choices.73-9_reference); only change what our data forces. Flow: intro card with $100M bankroll and the 5 rules, then a Start the wheel button. Seasons run 1990-91 to 2025-26. It is a separate mini-game opened from the start screen and the Menu, saved apart from league saves. Bankroll $100M in display money. Each spin lands on a random TEAM-SEASON (franchise plus year, like 2017-18 Rockets), and the player signs ONE player from that roster as he was that season: legends who were on that team that year at the rating for their age that year (career curve), plus the 2025-26 rosters (NOWD) as the newest season. This needs each legend's real NBA years per team: add a compact table (legend id -> team, first season, last season) from your own knowledge; approximate is fine, stars matter most. Teams that year with few legends get filled out with generated role players so every spin offers at least 6 choices. The owner loves that this creates steals, so price each player by what his contract would be that season at the 2026 cap, not by his rating: seasons 1-4 of a career are on a cheap rookie deal (a young star on his rookie deal is the big steal), later prices lag a year behind performance (paid on reputation, so breakout years are cheap and fading stars overpaid), and old veterans sign near the minimum. Show each card's season, age, rating, a short stat line and price, and tag rookie deals. 5 spins fill PG, SG, SF, PF, C; only affordable players can be signed, so spending big early leaves minimum guys for the last slot. A re-spin costs $10M. Any player can fill any open slot, but playing out of position hurts (use position and height). The 2015-16 Warriors start Curry, Thompson, Iguodala, Barnes and Green at their 2016 ratings. Give both teams the same generic replacement bench so it is your five against their five. Results: an 82-game season record against varied opponents, and the headline number, your win % and average margin over at least 200 simulated games against the Warriors. Keep a history of attempts and a personal best. Tune for difficulty: typical builds should win about 25-45%, the best squad you could have built from your spins about 40-60%, and only a smart, lucky build should get past 65%. Check this by simulating many random and greedy builds in a test. Player cards copy hoopsmatic: MPG badge, name, award tags for that season where known (MVP, All-NBA, scoring champ), PPG, RPG, APG, FG%, price and % of cap, grouped under PG, SG, SF, PF and C. The top bar shows 73-9, Start over, 5 progress dots and Remaining money. The result screen leads with the season record and a playoff label, then the big win % vs the Warriors, average margin and their five.",
       "done_when": "From a fresh app you can spin team-seasons, find a rookie-deal steal, sign 5 players, re-spin, see the season record and win % against the Warriors, and your best result survives a reload. A test confirms the difficulty targets."
@@ -31,6 +31,13 @@
       "title": "73-9 challenge extras",
       "details": "Add: (1) Best squad you could've signed: search the affordable combinations from the teams you landed on, show its win % and the swaps that would have helped most. (2) Fit notes on the result, for example too many high-usage scorers or someone out of position. (3) Daily board: the same spins for everyone on a given date (seeded by date) with your best per day kept. (4) Watch the series: play a best-of-7 against the Warriors with box scores. (5) Share result: copyable text with your five, record and win %.",
       "done_when": "All five extras work on the results screen."
+    },
+    {
+      "id": "warriors-73-9-depth",
+      "status": "todo",
+      "title": "73-9 challenge: more real players, All-NBA tags and real stat lines",
+      "details": "Part 1 shipped (wheel, contract prices with rookie-deal steals, sign five, re-spin, season record, win % vs the Warriors, personal best, difficulty test in tests/wheel.py). What is still thin: (1) Seasons before 2025-26 only show the 228 legends in the game plus made-up role players, so a 1990s spin offers just 1-3 real names. Add a bigger table of real role players in the same compact style as WX (name, position, height, age, rating, archetype per team-season), starting with the 1990s and early 2000s. (2) Cards only tag MVP and scoring champion; add All-NBA 1st/2nd/3rd, DPOY and Finals MVP from your own knowledge. (3) Stat lines are estimated from ratings; use real per-season PPG/RPG/APG/FG% for the stars where you know them. (4) 2025-26 rookie-deal tags use age 23 or younger as a stand-in; store real draft years. (5) Spin weighting favors team-seasons with more real players; check it still feels random.",
+      "done_when": "A random 1996-2004 spin usually offers 5 or more real named players, cards show All-NBA tags, and tests/wheel.py still passes its difficulty targets."
     },
     {
       "id": "nba-scoring",
@@ -101,6 +108,13 @@
       "title": "Update Current NBA rosters to 2026-27",
       "details": "Rosters are from the start of 2025-26. Updating them needs a web search for trades, free agency and the 2026 draft. Ask the owner before doing this because it uses a lot of usage.",
       "done_when": "Owner approves and the rosters match the 2026-27 season."
+    },
+    {
+      "id": "blowout-rate",
+      "status": "todo",
+      "title": "Blowout rate sits at the low edge",
+      "details": "tests/audit.py shows games decided by 20+ points at 16-19% over two seasons (target 17-25%), and the line flips between OK and LOW from run to run, on the unchanged main branch too. A few more blowouts (garbage-time scoring or a touch more night-to-night variance) would put it mid-range. Re-check 'Decided by 5 or fewer' (24%, close to its 26% cap) and overtime games afterwards.",
+      "done_when": "'Decided by 20+' reads OK in five audit runs in a row without pushing another line out of range."
     }
   ]
 }

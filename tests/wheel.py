@@ -1,0 +1,106 @@
+"""73-9 challenge test: data checks, a full click-through (spin, sign five, result, reload),
+and the difficulty targets. Usage: python3 tests/wheel.py [builds] [games]
+Needs: pip install playwright && playwright install chromium
+"""
+import json, pathlib, re, sys
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+URL = 'file://' + str(ROOT / 'index.html')
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 60      # random builds per strategy
+GM = int(sys.argv[2]) if len(sys.argv) > 2 else 100    # games vs the Warriors per build
+
+TEAMS = 'ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS'.split()
+
+DATA = """()=>{const W=__G.w73;const out={bad:[],n:0,minc:99,noMin:0,rk:0,tot:0,maxPrice:0,minPrice:99};
+ for(const t of %s)for(let y=1990;y<=2025;y++){const L=W.wRoster(t,y);out.n++;out.minc=Math.min(out.minc,L.length);if(L.length<6)out.bad.push('few '+t+y);
+  if(!L.some(p=>p.price<=2))out.noMin++;
+  L.forEach(p=>{out.tot++;if(p.rk)out.rk++;out.minPrice=Math.min(out.minPrice,p.price);out.maxPrice=Math.max(out.maxPrice,p.price);
+   if(!['PG','SG','SF','PF','C'].includes(p.pos)||!(p.h>=60&&p.h<=92)||!p.r.every(v=>v>=10&&v<=99)||!(p.o>=40&&p.o<=99)||!isFinite(p.price)||!(p.line.pts>0))out.bad.push('data '+t+y+' '+p.n)})}
+ const g=W.wWarriors();out.gsw=g.map(p=>p.n);out.legends=W.wLegends().length;
+ // the Warriors' own season should sit near 73 wins
+ out.gswW=[1,2,3,4].map(k=>W.wSeason(g.map(x=>({...x})),k*91));
+ return out}""" % json.dumps(TEAMS)
+
+STRAT = """(o)=>{const G=__G,W=G.w73;const POS=['PG','SG','SF','PF','C'];
+ const perms=[];(function pm(a,k){if(k===a.length){perms.push(a.slice());return}for(let i=k;i<a.length;i++){[a[k],a[i]]=[a[i],a[k]];pm(a,k+1);[a[k],a[i]]=[a[i],a[k]]}})([0,1,2,3,4],0);
+ const fo=p=>p.fo||(p.fo=POS.map(s=>W.wFitO(p,s)));
+ const assign=five=>{let b=null,bs=-1;const F=five.map(fo);for(const pr of perms){let s=0;for(let i=0;i<5;i++)s+=F[i][pr[i]];if(s>bs){bs=s;b=pr}}return b};
+ const mkTeam=five=>{const a=assign(five);return five.map((p,i)=>({...p,slot:POS[a[i]],r:W.wFit(p,POS[a[i]])}))};
+ const avgO=five=>{const a=assign(five);return five.reduce((s,p,i)=>s+fo(p)[a[i]],0)/5};
+ const dup=(five,p)=>five.some(q=>q.n===p.n);
+ const strat={
+  random:(aff)=>aff[Math.floor(Math.random()*aff.length)],
+  typical:(aff)=>aff.slice().sort((a,b)=>(b.o-.45*b.price)-(a.o-.45*a.price))[0],
+  spend:(aff,k,bank)=>{const per=bank/(5-k);const c=aff.filter(p=>p.price<=per*1.6+1);return (c.length?c:aff).sort((a,b)=>b.o-a.o)[0]},
+  value:(aff,k,bank)=>{const per=bank/(5-k);return aff.slice().sort((a,b)=>(b.o-.9*Math.max(0,b.price-per*.55))-(a.o-.9*Math.max(0,a.price-per*.55)))[0]}};
+ const out={};
+ for(const name of Object.keys(strat)){const res=[];for(let t=0;t<o.n;t++){let bank=100;const five=[],seen=[];
+  for(let k=0;k<5;k++){const ts=W.wPickTS(seen);seen.push(ts[0]+ts[1]);const L=W.wRoster(ts[0],ts[1]);const aff=L.filter(p=>!dup(five,p)&&p.price<=bank-2*(4-k));const p=strat[name](aff,k,bank);five.push(p);bank-=p.price}
+  res.push(W.wSim(mkTeam(five),o.g).pct)}out[name]=res}
+ // best squad the five spins allowed (no re-spins), found with hindsight
+ const hs=[];for(let t=0;t<o.n;t++){const seen=[],rost=[];for(let k=0;k<5;k++){const ts=W.wPickTS(seen);seen.push(ts[0]+ts[1]);rost.push(W.wRoster(ts[0],ts[1]))}
+  const C=rost.map(L=>L.slice().sort((a,b)=>b.o-a.o).slice(0,6));let best=null,bv=-1;
+  const rec=(k,pick,cost)=>{if(cost>100.0001)return;if(k===5){const v=avgO(pick);if(v>bv){bv=v;best=pick.slice()}return}for(const p of C[k]){if(dup(pick,p))continue;pick.push(p);rec(k+1,pick,cost+p.price);pick.pop()}};
+  rec(0,[],0);hs.push(W.wSim(mkTeam(best),o.g).pct)}
+ out.hindsight=hs;return out}"""
+
+def stats(v):
+    s = sorted(v); n = len(s)
+    return dict(mean=sum(s) / n * 100, p90=s[int(n * .9)] * 100, over65=sum(x >= .65 for x in s) / n)
+
+fails = []
+def check(ok, msg):
+    print(('  OK   ' if ok else '  FAIL ') + msg)
+    if not ok: fails.append(msg)
+
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page(viewport={'width': 412, 'height': 900}); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
+    pg.on('console', lambda m: errs.append('console: ' + m.text[:200]) if m.type == 'error' and 'Failed to load' not in m.text and 'fonts.g' not in m.text else None)
+    pg.goto(URL); pg.wait_for_timeout(300)
+
+    print('DATA')
+    d = pg.evaluate(DATA)
+    check(d['legends'] >= 200, f"{d['legends']} legends have team-season stints")
+    check(d['n'] == 1080 and d['minc'] >= 6 and not d['bad'], f"all {d['n']} team-seasons offer at least 6 players, fewest {d['minc']} {d['bad'][:3]}")
+    check(d['noMin'] == 0, 'every spin has a minimum-salary option')
+    check(d['minPrice'] >= 1.5 and d['maxPrice'] <= 50, f"prices run ${d['minPrice']}M to ${d['maxPrice']}M")
+    check(.04 <= d['rk'] / d['tot'] <= .2, f"{d['rk'] / d['tot'] * 100:.0f}% of cards are rookie deals")
+    check(d['gsw'] == ['Stephen Curry', 'Klay Thompson', 'Andre Iguodala', 'Harrison Barnes', 'Draymond Green'], 'Warriors start Curry, Thompson, Iguodala, Barnes, Green')
+    gm = sum(d['gswW']) / len(d['gswW'])
+    check(68 <= gm <= 80, f"Warriors win about {gm:.0f} of 82 against generated opponents {d['gswW']}")
+
+    print('FLOW')
+    pg.click('[data-act=w73open]'); pg.click('[data-act=w73start]')
+    for i in range(5):
+        pg.wait_for_selector('.wcard', timeout=8000)
+        best = None; bp = -1
+        for c in pg.query_selector_all('.wcard:not(.off) .wmain'):
+            pr = float(re.search(r'\$(\d+\.\d)M', c.inner_text()).group(1))
+            if pr > bp and pr <= 25: bp = pr; best = c
+        best.click(); pg.wait_for_selector('.wslots .pchip'); pg.click('.wslots .pchip')
+        if i < 4: pg.wait_for_selector('[data-act=w73spin]'); pg.click('[data-act=w73spin]')
+    pg.wait_for_selector('.verdict', timeout=30000)
+    txt = pg.inner_text('main')
+    check(re.search(r'\d+-\d+', txt) is not None and 'Win % vs the 2015-16 Warriors' in txt and 'New personal best' in txt, 'result screen shows record, win % and personal best')
+    pg.reload(); pg.wait_for_timeout(300); pg.click('[data-act=w73open]'); pg.wait_for_timeout(200)
+    check('Win % vs the 2015-16 Warriors' in pg.inner_text('main'), 'result survives a reload')
+    pg.click('[data-act=w73start]'); pg.wait_for_selector('.wcard', timeout=8000)
+    pg.click('[data-act=w73restart]'); pg.wait_for_timeout(100)
+    check('Best' in pg.inner_text('main') or 'best' in pg.inner_text('main'), 'personal best shows on the intro after starting over')
+    check(not errs, f'no page errors {errs[:2]}')
+
+    print('DIFFICULTY (%d builds x %d games each)' % (N, GM))
+    r = pg.evaluate(STRAT, {'n': N, 'g': GM}); S = {k: stats(v) for k, v in r.items()}
+    for k, v in S.items(): print(f"  {k:10s} mean {v['mean']:.1f}%  p90 {v['p90']:.0f}%  share over 65%: {v['over65'] * 100:.0f}%")
+    check(S['random']['mean'] < 25, 'random picks usually lose badly')
+    check(25 <= S['typical']['mean'] <= 45, 'typical builds win about 25-45%')
+    check(25 <= S['value']['mean'] <= 47, 'value-minded builds win about 25-45%')
+    check(28 <= S['spend']['mean'] <= 50, 'spend-big builds land in the 30s-40s')
+    check(38 <= S['hindsight']['mean'] <= 62, 'the best squad from the five spins wins about 40-60%')
+    check(S['typical']['over65'] <= .12 and S['spend']['over65'] <= .2, 'beating 65% is rare without luck')
+    b.close()
+
+print('FAILED: ' + '; '.join(fails) if fails else 'ALL OK')
+sys.exit(1 if fails else 0)

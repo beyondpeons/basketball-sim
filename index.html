@@ -273,6 +273,19 @@ h4.sub{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;text-tra
 table.st td,table.st th{padding:6px 6px}
 .ovrbars{display:grid;gap:6px}.ovrbars div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:8px;align-items:center}
 .ob{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.ob i{display:block;height:100%;background:var(--ink)}.ob i.t5,.ob i.t4{background:var(--acc)}.ob i.t3{background:var(--acc2)}
+
+.wbar{position:sticky;top:64px;z-index:3;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 12px;margin:10px 0 12px}
+.wbar .wttl{font:400 28px/1 Anton,Impact,sans-serif}
+.wbar .btn.gh{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent);min-height:36px;padding:0 10px}
+.wdots{display:flex;gap:5px;flex:1;justify-content:center}.wdots i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid color-mix(in srgb,var(--bg) 55%,transparent)}.wdots i.on{background:var(--acc);border-color:var(--acc)}
+.wmoney{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.wmoney small{font-size:11px;opacity:.75}.wmoney b{font:400 22px/1 Anton,sans-serif;white-space:nowrap}
+.wgrid{display:grid;gap:8px;margin:0 0 10px}
+.wcard{border:1.5px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}.wcard.sel{border-color:var(--acc)}.wcard.off .wmain{opacity:.55}
+.wmain{width:100%;display:flex;flex-direction:column;gap:3px;text-align:start;padding:10px 12px;background:none;border:0;cursor:pointer;min-height:44px}
+.wtop{display:flex;align-items:center;gap:10px}.wnm{flex:1;font:700 18px Barlow,sans-serif;line-height:1.15}
+.wmpg{font:700 12px "Barlow Condensed",sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.wln{font:600 15px "Barlow Condensed",sans-serif}.wpr{display:flex;gap:8px;align-items:baseline}
+.wslots{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 12px 12px}
 </style>
 <script>
 {
@@ -1604,6 +1617,7 @@ function rosterTable(t){const {m}=dcMinutes(t);const ps=t.roster.map(P).filter(B
 
 function vStart(){return `<section class="court hero"><h1>Build-a-GOAT League</h1><p>Roll five franchises, take one legend's rating from each, and see if your build is a role player or the GOAT. Then run him through a full dynasty.</p>${heroArt()}</section>
 <div class="card"><label for="lmode">League type</label><select id="lmode">${MODES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><ul class="list small" style="margin:6px 0 12px">${MODES.map(([k,n,d])=>`<li><span><b>${n}:</b> ${d}</span></li>`).join('')}</ul><label for="tpick">Your team</label><select id="tpick"><option value="own">Create my own team</option>${NBA30.map(d=>`<option value="${d[2]}">${esc(d[0]+' '+d[1])}</option>`).join('')}</select><label for="tname" style="margin-top:10px">Team name <span class="mute">(if you create your own)</span></label><input id="tname" value="Rocket City Boosters" maxlength="28" autocomplete="off" aria-describedby="tnameh"><p class="mute small" id="tnameh" style="margin:4px 0 0">The last word is the short name shown around the league, like Boosters. The league has 30 teams and adds two every 20 seasons.</p><div class="bts"><button class="btn" data-act="newLeague">Start league</button></div><p class="mute small">The NBA ratings are rough estimates made up for fun, not official numbers.</p></div>
+<div class="card"><h3>73-9 challenge</h3><p>Spin for a random team and season, sign five players on a $100M bankroll, and see if they can beat the 2015-16 Warriors. No league needed.</p><div class="bts"><button class="btn gh" data-act="w73open">Play 73-9</button></div></div>
 <div class="card"><h3>How it works</h3><ol class="steps">${[['Build','Each of Shooting, Finishing, Playmaking, Defense and Rebounding rolls a random franchise. Pick one legend from that team’s history for each. You have a 100 cap, and a 99 costs 47.'],['Frame','Height and weight set themselves to his role and decide his position. They never change his ratings.'],['Verdict','Sim his career and land somewhere from Role Player to GOAT. GOAT is rare.'],['Dynasty','He joins your 15-man team against 11 CPU teams built the same way. Set the depth chart, play 82-game seasons and playoffs, and chase MVPs, rings, records and the Hall of Fame.']].map((s,i)=>`<li><b class="n">${i+1}</b><div><b>${s[0]}</b><br><span class="mute">${s[1]}</span></div></li>`).join('')}</ol></div>`}
 function heroArt(){return `<svg viewBox="0 0 400 170" role="img" aria-label="Half court with a ball and three jerseys"><g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3"><path d="M0 165h400"/><rect x="140" y="65" width="120" height="100" fill="rgba(232,88,10,.85)"/><path d="M140 65a60 60 0 0 1 120 0"/><path d="M40 165V120a160 120 0 0 1 320 0v45"/></g>${[['#1d47c9',23,60],['#e8580a',30,170],['#1c140c',34,280]].map(([c,n,x])=>`<g transform="translate(${x} 18) scale(1.5)"><path d="M11 1h6q3 6 6 0h6l1 8q4 4 4 9v25H6V18q0-5 4-9z" fill="${c}" stroke="rgba(0,0,0,.3)"/><text x="20" y="34" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#fff">${n}</text></g>`).join('')}<g transform="translate(330 120)"><circle r="24" fill="#e8580a" stroke="#1c140c" stroke-width="2"/><path d="M-24 0h48M0-24v48M-17-17q10 17 0 34M17-17q-10 17 0 34" stroke="#1c140c" stroke-width="2" fill="none"/></g></svg>`}
 function vSetup(){const t=UT(),n=t.roster.length;return `<p class="kick">Season 1 · Preseason</p>${teamHead(t)}${slotsCard(t)}
@@ -1903,9 +1917,9 @@ function vAudit(){const A=ui.aud;const run=A&&A.st==='run';
 function comCard(){const c=comV();return COMK.map(([k,l,w])=>{const v=+(c[k]||0);return `<div class="comr"><label for="cm-${k}">${l}: <b>${w[v+2]}</b></label><input type="range" id="cm-${k}" min="-2" max="2" step="1" value="${v}" data-cm="${k}" aria-valuetext="${w[v+2]}"></div>`}).join('')+(comOn()?'<div class="bts"><button class="btn gh sm" data-act="comReset">Reset to NBA defaults</button></div>':'')}
 function teamCard(){const u=UT();return `<div class="card"><h3>Your team</h3><p class="mute small" style="margin:0 0 8px">Now: <b>${esc(tn(u))}</b>, shown as <b>${esc(u.ab)}</b></p><label for="tcity">City or region <span class="mute">(optional)</span></label><input id="tcity" value="${esc(u.city||'')}" maxlength="20" autocomplete="off"><label for="tnick" style="margin-top:8px">Team name <span class="mute">(the short name)</span></label><input id="tnick" value="${esc(u.name||'')}" maxlength="14" autocomplete="off"><div class="bts"><button class="btn gh" data-act="renameTeam">Save team name</button></div><p class="mute small" style="margin:4px 0 0">Old news and past titles keep the old name, like real franchise history.</p></div>`}
 // What's new: newest first. Every change adds one short line here for the owner.
-const WHATS=[['Dec 18, 2026','New league types: all-time franchises, an all-time fantasy draft, and current NBA rosters. The game also works offline now.'],['Dec 17, 2026','MVP voting now uses Game Score, rebound leaders are more realistic, and backups get bench minutes by how good they are.']];
+const WHATS=[['Dec 18, 2026','New: the 73-9 challenge. Spin for a random team and season, sign five players on $100M, and try to beat the 2015-16 Warriors. Open it from the start screen or the Menu.'],['Dec 18, 2026','New league types: all-time franchises, an all-time fantasy draft, and current NBA rosters. The game also works offline now.'],['Dec 17, 2026','MVP voting now uses Game Score, rebound leaders are more realistic, and backups get bench minutes by how good they are.']];
 const whatsCard=()=>`<div class="card"><h3>What's new</h3><ul class="list small">${WHATS.slice(0,6).map(([d,t])=>`<li><span><b>${esc(d)}:</b> ${esc(t)}</span></li>`).join('')}</ul></div>`;
-function vMenu(){const ch=(S&&S.cfg&&S.cfg.chaos)||'real';return `<h2>Menu</h2>${S?teamCard():''}${whatsCard()}${S?`<div class="card"><h3>Realism vs chaos</h3><div class="seg sm" role="group" aria-label="Realism vs chaos">${CHL.map(([k,l])=>`<button class="${ch===k?'on':''}" data-act="setChaos" data-arg="${k}" aria-pressed="${ch===k}">${l}</button>`).join('')}</div><p class="mute small" style="margin:8px 0 0">${CHL.find(x=>x[0]===ch)[2]} Changes take effect from the next game.</p></div>${S?`<div class="card"><h3>League rules</h3><p style="margin:0">Roster slots<br><span class="mute small">2 GOATs, then Specialists, Role players and Bench</span></p><div class="seg sm" role="group" aria-label="Roster slots" style="margin:6px 0 12px"><button data-act="setSlots" data-arg="on" aria-pressed="${capsOn()}">On</button><button data-act="setSlots" data-arg="off" aria-pressed="${!capsOn()}">Off</button></div><p style="margin:0">Expansion drafts can take my players<br><span class="mute small">${S.conv?'At the switch to 30 teams, any of your players over the slot limits go into the draft. ':''}In later expansions, a new team can take one player outside your top 8.</span></p><div class="seg sm" role="group" aria-label="Include my team in expansion drafts" style="margin:6px 0 0"><button data-act="setUxd" data-arg="1" aria-pressed="${!!(S.cfg&&S.cfg.uxd)}">Yes</button><button data-act="setUxd" data-arg="0" aria-pressed="${!(S.cfg&&S.cfg.uxd)}">No</button></div><p class="mute small" style="margin:8px 0 0">${S.conv?`When Season ${S.year+(S.phase==='setup'?0:1)} starts, the league rebrands with NBA franchises and grows to 30 teams through an expansion draft. `:''}The league adds two teams every 20 seasons${S.teams.length>=40?' (it is at the 40-team maximum)':`, next in Season ${S.year+((21-S.year%20)%20||20)}`}.</p></div>`:''}<div class="card"><h3>Commissioner settings</h3><p class="mute small" style="margin:0 0 6px">Nudge the league's style. These change games from now on. Your build's career verdict always uses NBA defaults.</p>${comCard()}</div><div class="card"><h3>Sim audit</h3><p class="mute">Run a test season on a copy of your league and see how scoring, shooting, close games and stat leaders stack up against the real NBA.</p><button class="btn gh" data-act="audit">Open sim audit</button></div>`:''}<div class="card"><h3>Save</h3><p class="mute">${esc(cState)}. Progress saves after every action.</p><div class="bts">${window.__SA?'<button class="btn gh" data-act="fileSave">Save league to a file</button><button class="btn gh" data-act="fileLoad">Load a league file</button>':''}<button class="btn gh" data-act="copySave">Copy save code</button></div><input type="file" id="impf" accept=".goat,.txt,.json,application/octet-stream,text/plain" hidden><label for="imp">Load a save code</label><textarea id="imp" placeholder="Paste a save code here"></textarea><div class="bts"><button class="btn gh" data-act="loadSave">Load save</button></div>${S?bkCard():''}</div>
+function vMenu(){const ch=(S&&S.cfg&&S.cfg.chaos)||'real';return `<h2>Menu</h2>${S?teamCard():''}${whatsCard()}${w73Card()}${S?`<div class="card"><h3>Realism vs chaos</h3><div class="seg sm" role="group" aria-label="Realism vs chaos">${CHL.map(([k,l])=>`<button class="${ch===k?'on':''}" data-act="setChaos" data-arg="${k}" aria-pressed="${ch===k}">${l}</button>`).join('')}</div><p class="mute small" style="margin:8px 0 0">${CHL.find(x=>x[0]===ch)[2]} Changes take effect from the next game.</p></div>${S?`<div class="card"><h3>League rules</h3><p style="margin:0">Roster slots<br><span class="mute small">2 GOATs, then Specialists, Role players and Bench</span></p><div class="seg sm" role="group" aria-label="Roster slots" style="margin:6px 0 12px"><button data-act="setSlots" data-arg="on" aria-pressed="${capsOn()}">On</button><button data-act="setSlots" data-arg="off" aria-pressed="${!capsOn()}">Off</button></div><p style="margin:0">Expansion drafts can take my players<br><span class="mute small">${S.conv?'At the switch to 30 teams, any of your players over the slot limits go into the draft. ':''}In later expansions, a new team can take one player outside your top 8.</span></p><div class="seg sm" role="group" aria-label="Include my team in expansion drafts" style="margin:6px 0 0"><button data-act="setUxd" data-arg="1" aria-pressed="${!!(S.cfg&&S.cfg.uxd)}">Yes</button><button data-act="setUxd" data-arg="0" aria-pressed="${!(S.cfg&&S.cfg.uxd)}">No</button></div><p class="mute small" style="margin:8px 0 0">${S.conv?`When Season ${S.year+(S.phase==='setup'?0:1)} starts, the league rebrands with NBA franchises and grows to 30 teams through an expansion draft. `:''}The league adds two teams every 20 seasons${S.teams.length>=40?' (it is at the 40-team maximum)':`, next in Season ${S.year+((21-S.year%20)%20||20)}`}.</p></div>`:''}<div class="card"><h3>Commissioner settings</h3><p class="mute small" style="margin:0 0 6px">Nudge the league's style. These change games from now on. Your build's career verdict always uses NBA defaults.</p>${comCard()}</div><div class="card"><h3>Sim audit</h3><p class="mute">Run a test season on a copy of your league and see how scoring, shooting, close games and stat leaders stack up against the real NBA.</p><button class="btn gh" data-act="audit">Open sim audit</button></div>`:''}<div class="card"><h3>Save</h3><p class="mute">${esc(cState)}. Progress saves after every action.</p><div class="bts">${window.__SA?'<button class="btn gh" data-act="fileSave">Save league to a file</button><button class="btn gh" data-act="fileLoad">Load a league file</button>':''}<button class="btn gh" data-act="copySave">Copy save code</button></div><input type="file" id="impf" accept=".goat,.txt,.json,application/octet-stream,text/plain" hidden><label for="imp">Load a save code</label><textarea id="imp" placeholder="Paste a save code here"></textarea><div class="bts"><button class="btn gh" data-act="loadSave">Load save</button></div>${S?bkCard():''}</div>
  <div class="card"><h3>Tips</h3><ul class="list"><li>Prices climb fast: a 99 is 47, a 90 is 29, an 80 is 15 and a 70 is 6. Two elite picks plus three bargains is a common shape.</li><li>Punt bonus: take a Shooting or Playmaking legend rated 50 or lower and your cap goes up by 5 for each, up to 110. Made for bigs and defenders.</li><li>Each pick also brings that legend's sub-ratings, like mid-range and 3PT for shooting.</li><li>Height and weight only set position and look. They don't change ratings.</li><li>Stars take the most shots, but efficiency drops when one player carries too much of the load.</li><li>Great passers create better shots for everyone. IQ matters late in close games and on team defense.</li><li>Elite finishers get to the line more and get blocked less. One great rebounder or rim protector lifts the whole team.</li><li>Coaches rest starters in blowouts and sit players in foul trouble. Six fouls and you're out.</li></ul></div>
  ${S?'<div class="card"><h3>New league</h3><p class="mute">Starts over from scratch. This replaces your current save.</p><button class="btn gh" data-act="askNew">Start a new league</button></div>':''}`}
 function vConfirm(m){return `<h2>${esc(m.title)}</h2><p>${esc(m.msg)}</p><div class="bts"><button class="btn" data-act="${m.act}" data-arg="${m.arg??''}">${esc(m.yes)}</button><button class="btn gh" data-act="close">Cancel</button></div>`}
@@ -1915,7 +1929,7 @@ let RESC=0;
 function render(){try{renderRaw()}catch(e){console.error(e);rescue()}}
 function rescue(){RESC=1;const md=$('modal');if(md)md.hidden=true;const L=bkList();$('app').innerHTML=`<div class="card"><h2>Something didn't load</h2><p>This screen hit a problem. Your league is still saved, and nothing is written over while this message is up.</p><div class="bts"><button class="btn" data-act="rescueHome">Back to home</button><button class="btn gh" data-act="copySave">Copy save code</button></div>${L.length?`<h3>Backups on this device</h3><ul class="list">${L.map((b,i)=>`<li><span>${esc(b.label)}</span><button class="btn gh sm" data-act="doRestore" data-arg="${i}">Restore</button></li>`).join('')}</ul>`:''}<label for="imp">If copying fails, the code appears here</label><textarea id="imp" readonly></textarea></div>`}
 function renderRaw(){RESC=0;LGC={};TAC={};const app=$('app'),tabs=$('tabs'),md=$('modal');
- if(!S){app.innerHTML=vStart();tabs.hidden=true}else{tabs.hidden=false;app.innerHTML=({home:vHome,roster:vRoster,league:vLeague,rec:vRecords,hist:vHist}[ui.tab]||vHome)();tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.arg===ui.tab?'page':'false'))}
+ if(ui.w73){app.innerHTML=vW73();tabs.hidden=true}else if(!S){app.innerHTML=vStart();tabs.hidden=true}else{tabs.hidden=false;app.innerHTML=({home:vHome,roster:vRoster,league:vLeague,rec:vRecords,hist:vHist}[ui.tab]||vHome)();tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.arg===ui.tab?'page':'false'))}
  if(ui.modal&&(S||ui.modal.k==='menu')){const key=JSON.stringify([ui.modal.k,ui.modal.id,ui.modal.i,ui.modal.q,S&&S.build&&!!S.build.v,ui.pv]);const keep=md.dataset.k===key?md.scrollTop:0;md.hidden=false;md.innerHTML=`<div class="sheet">${vModal()}</div>`;md.dataset.k=key;md.scrollTop=keep;if(ui.modal.k==='watch')watchPaint();
   if(ui.scrollRow!=null){const el=md.querySelector(`.brow[data-i="${ui.scrollRow}"]`);if(el)el.scrollIntoView({block:'start'});ui.scrollRow=null}document.body.classList.add('lock')}
  else{md.hidden=true;md.innerHTML='';md.dataset.k='';document.body.classList.remove('lock')}}
@@ -2024,6 +2038,378 @@ const ACT={
  copySave:async()=>{const code=await gz(JSON.stringify(S));try{await navigator.clipboard.writeText(code);toast('Save code copied')}catch(e){const ta=$('imp');if(ta){ta.value=code;ta.select()}toast('Copy failed. The code is in the box below, so copy it from there')}},
  loadSave:async()=>{try{const ns=JSON.parse(await ungz(($('imp').value||'').trim()));if(!ns||!ns.teams||!ns.players||(ns.v||0)<3)throw 0;S=ns;migrate();ui.modal=null;ui.tab='home';toast('Save loaded');go()}catch(e){toast("That save code didn't work")}}
 };
+
+// ---------- 73-9 challenge (separate mini-game, saved apart from league saves) ----------
+const W_KEY='bag-7390-v1',W_BANK=100,W_RESPIN=10,W_CAPM=154.6,W_Y1=2025,W_MIN=2,W_G=240;
+const W_LA=[83.9,78.6,76.6,74.7,73.2,74.2,60.7,68.1,82.7,84.8];
+const WLG=`Michael Jordan|63|91|CHI:84-92 CHI:94-97 WAS:01-02
+LeBron James|84|12|CLE:03-09 MIA:10-13 CLE:14-17 LAL:18-24
+Kobe Bryant|78|07|LAL:96-15
+Magic Johnson|59|86|LAL:79-90 LAL:95-95
+Larry Bird|56|85|BOS:79-91
+Shaquille O'Neal|72|99|ORL:92-95 LAL:96-03 MIA:04-07 PHX:08-08 CLE:09-09 BOS:10-10
+Tim Duncan|76|02|SAS:97-15
+Hakeem Olajuwon|63|93|HOU:84-00 TOR:01-01
+Stephen Curry|88|15|GSW:09-24
+Kevin Durant|88|13|OKC:07-15 GSW:16-18 BKN:19-21 PHX:22-24
+Kevin Garnett|76|03|MIN:95-06 BOS:07-12 BKN:13-13 MIN:14-15
+Dirk Nowitzki|78|05|DAL:98-18
+Allen Iverson|75|00|PHI:96-05 DEN:06-07 DET:08-08 PHI:09-09
+Dwyane Wade|82|08|MIA:03-15 CHI:16-16 CLE:17-17 MIA:18-18
+Charles Barkley|63|90|PHI:84-91 PHX:92-95 HOU:96-99
+Karl Malone|63|95|UTA:85-02 LAL:03-03
+David Robinson|65|94|SAS:89-02
+Scottie Pippen|65|94|CHI:87-97 HOU:98-98 POR:99-02 CHI:03-03
+Dennis Rodman|61|91|DET:86-92 SAS:93-94 CHI:95-97 LAL:98-98 DAL:99-99
+Steve Nash|74|05|PHX:96-97 DAL:98-03 PHX:04-11 LAL:12-14
+Chris Paul|85|08|NOP:05-10 LAC:11-16 HOU:17-18 OKC:19-19 PHX:20-22 GSW:23-23 SAS:24-24
+Jason Kidd|73|01|DAL:94-95 PHX:96-00 BKN:01-07 DAL:08-11 NYK:12-12
+John Stockton|62|90|UTA:84-02
+Isiah Thomas|61|84|DET:81-93
+Reggie Miller|65|95|IND:87-04
+Ray Allen|75|05|MIL:96-01 OKC:02-06 BOS:07-11 MIA:12-13
+Kyrie Irving|92|16|CLE:11-16 BOS:17-18 BKN:19-21 DAL:22-24
+Dwight Howard|85|10|ORL:04-11 LAL:12-12 HOU:13-15 ATL:16-16 CHA:17-17 WAS:18-18 LAL:19-20 PHI:21-21
+Ben Wallace|74|03|WAS:96-98 ORL:99-99 DET:00-05 CHI:06-07 CLE:08-08 DET:09-11
+Vince Carter|77|00|TOR:98-03 BKN:04-08 ORL:09-09 PHX:10-10 DAL:11-13 MEM:14-16 SAC:17-17 ATL:18-19
+Tracy McGrady|79|02|TOR:97-99 ORL:00-03 HOU:04-08 NYK:09-09 DET:10-10 ATL:11-11 SAS:12-12
+Paul Pierce|77|08|BOS:98-12 BKN:13-13 WAS:14-14 LAC:15-16
+Carmelo Anthony|84|12|DEN:03-09 NYK:10-16 OKC:17-17 HOU:18-18 POR:19-20 LAL:21-21
+Klay Thompson|90|16|GSW:11-23 DAL:24-24
+Draymond Green|90|16|GSW:12-24
+Kawhi Leonard|91|16|SAS:11-17 TOR:18-18 LAC:19-24
+Pau Gasol|80|09|MEM:01-06 LAL:07-13 CHI:14-15 SAS:16-17 MIL:18-18
+Gary Payton|68|97|OKC:90-01 MIL:02-02 LAL:03-03 BOS:04-04 MIA:05-06
+Dikembe Mutombo|66|96|DEN:91-95 ATL:96-00 PHI:01-01 BKN:02-03 NYK:04-04 HOU:05-08
+Patrick Ewing|62|91|NYK:85-99 OKC:00-00 ORL:01-01
+Clyde Drexler|62|90|POR:83-93 HOU:94-97
+Penny Hardaway|71|94|ORL:93-98 PHX:99-02 NYK:03-05 MIA:06-06
+Grant Hill|72|96|DET:94-99 ORL:00-06 PHX:07-11 LAC:12-12
+Manu Ginobili|77|07|SAS:02-17
+Tony Parker|82|11|SAS:01-17 CHA:18-18
+Chris Webber|73|00|GSW:93-93 WAS:94-97 SAC:98-04 PHI:05-06 DET:07-07
+Yao Ming|80|06|HOU:02-10
+Alonzo Mourning|70|99|CHA:92-94 MIA:95-01 BKN:03-03 MIA:05-07
+Derrick Rose|88|10|CHI:08-15 NYK:16-16 CLE:17-17 MIN:18-18 DET:19-20 NYK:21-22 MEM:23-24
+Russell Westbrook|88|16|OKC:08-18 HOU:19-19 WAS:20-20 LAL:21-21 LAC:22-23 DEN:24-24
+James Harden|89|17|OKC:09-11 HOU:12-19 BKN:20-20 PHI:21-22 LAC:23-24
+Anthony Davis|93|17|NOP:12-18 LAL:19-24
+Kevin McHale|57|86|BOS:80-92
+Dominique Wilkins|60|88|ATL:82-92 LAC:93-93 BOS:94-94 OKC:96-96 ORL:98-98
+Steve Kerr|65|95|CLE:89-91 ORL:92-92 CHI:93-97 SAS:98-01 POR:02-02 SAS:03-03
+Robert Horry|70|98|HOU:92-95 PHX:96-96 LAL:97-02 SAS:03-07
+Shane Battier|78|07|MEM:01-05 HOU:06-09 MEM:10-10 MIA:11-13
+Bruce Bowen|71|05|MIA:96-96 BOS:97-98 SAS:01-08
+Kyle Korver|81|13|PHI:03-06 UTA:07-09 CHI:10-11 ATL:12-14 CLE:15-17 UTA:18-18 MIL:19-19
+Tony Allen|82|12|BOS:04-08 MEM:10-16 NOP:17-17
+Muggsy Bogues|65|93|WAS:87-87 CHA:88-96 GSW:97-97 TOR:98-98
+Manute Bol|62|86|WAS:85-87 GSW:88-89 PHI:90-91 MIA:93-93
+Tyson Chandler|82|11|CHI:01-05 NOP:06-08 CHA:09-09 DAL:10-10 NYK:11-13 DAL:14-14 PHX:15-17 LAL:18-18 HOU:19-19
+Rajon Rondo|86|10|BOS:06-13 DAL:14-14 SAC:15-15 CHI:16-16 NOP:17-17 LAL:18-19 LAC:20-20 ATL:21-21 CLE:22-22
+Andre Iguodala|84|08|PHI:04-11 DEN:12-12 GSW:13-18 MEM:19-19 MIA:20-20 GSW:21-22
+Lamar Odom|79|09|LAC:99-02 MIA:03-03 LAL:04-10 DAL:11-11 LAC:12-12
+Jamal Crawford|80|10|CLE:00-00 CHI:01-03 NYK:04-07 GSW:08-08 ATL:09-09 POR:10-10 LAC:11-16 MIN:17-17 PHX:18-18 BKN:19-19 PHX:20-20
+Nate Robinson|84|08|NYK:05-08 BOS:09-09 OKC:10-10 GSW:11-11 CHI:12-12 DEN:13-13
+J.R. Smith|85|13|NOP:04-05 DEN:06-09 NYK:11-14 CLE:15-18 LAL:20-20
+Steven Adams|93|17|OKC:13-17 NOP:20-20 MEM:21-24
+Boban Marjanović|88|18|SAS:16-16 DET:17-17 LAC:18-18 DAL:19-20 HOU:21-21
+Nikola Jokić|95|22|DEN:15-24
+Giannis Antetokounmpo|94|19|MIL:13-24
+Luka Dončić|99|23|DAL:18-23 LAL:24-24
+Shai Gilgeous-Alexander|98|24|LAC:18-18 OKC:19-24
+Victor Wembanyama|04|28|SAS:23-24
+Jayson Tatum|98|23|BOS:17-24
+Anthony Edwards|01|27|MIN:20-24
+Joel Embiid|94|22|PHI:16-24
+Devin Booker|96|21|PHX:15-24
+Ja Morant|99|23|MEM:19-24
+Jalen Brunson|96|24|DAL:18-21 NYK:22-24
+Donovan Mitchell|96|22|UTA:17-21 CLE:22-24
+Tyrese Haliburton|00|25|SAC:20-20 IND:21-24
+Bam Adebayo|97|22|MIA:17-24
+Zion Williamson|00|26|NOP:19-24
+Paolo Banchero|02|27|ORL:22-24
+Cade Cunningham|01|26|DET:21-24
+Jalen Williams|01|26|OKC:22-24
+Chet Holmgren|02|28|OKC:23-24
+Evan Mobley|01|27|CLE:21-24
+Rudy Gobert|92|18|UTA:13-21 MIN:22-24
+Domantas Sabonis|96|22|OKC:16-16 IND:17-20 SAC:21-24
+Jrue Holiday|90|13|PHI:09-12 NOP:13-19 MIL:20-22 BOS:23-24
+Jimmy Butler|89|16|CHI:11-16 MIN:17-17 PHI:18-18 MIA:19-24
+Damian Lillard|90|18|POR:12-22 MIL:23-24
+Trae Young|98|21|ATL:18-24
+LaMelo Ball|01|26|CHA:20-24
+De'Aaron Fox|97|23|SAC:17-23 SAS:24-24
+Tyrese Maxey|00|25|PHI:20-24
+Alex Caruso|94|22|LAL:17-20 CHI:21-23 OKC:24-24
+Dyson Daniels|03|28|NOP:22-23 ATL:24-24
+Herb Jones|98|25|NOP:21-24
+Paul George|90|18|IND:10-16 OKC:17-18 LAC:19-23 PHI:24-24
+Karl-Anthony Towns|95|22|MIN:15-23 NYK:24-24
+Jaren Jackson Jr.|99|23|MEM:18-24
+Brook Lopez|88|19|BKN:08-16 LAL:17-17 MIL:18-24
+Mikal Bridges|96|23|PHX:18-21 BKN:22-23 NYK:24-24
+Derrick White|94|23|SAS:17-20 BOS:21-24
+Scottie Barnes|01|26|TOR:21-24
+Pascal Siakam|94|21|TOR:16-22 IND:23-24
+Franz Wagner|01|26|ORL:21-24
+Lauri Markkanen|97|24|CHI:17-20 CLE:21-21 UTA:22-24
+Ivica Zubac|97|24|LAL:16-18 LAC:19-24
+Jarrett Allen|98|22|BKN:17-20 CLE:21-24
+Myles Turner|96|20|IND:15-24
+Duncan Robinson|94|21|MIA:18-24
+Sam Hauser|97|22|BOS:21-24
+Payton Pritchard|98|23|BOS:20-24
+Joe Johnson|81|09|BOS:01-01 PHX:02-04 ATL:05-11 BKN:12-15 UTA:16-17 HOU:18-18
+Josh Smith|85|09|ATL:04-12 DET:13-13 HOU:14-14 LAC:15-15
+Al Horford|86|11|ATL:07-15 BOS:16-18 PHI:19-19 OKC:20-20 BOS:21-24
+Paul Millsap|85|14|UTA:06-12 ATL:13-16 DEN:17-20 BKN:21-21
+Spud Webb|63|90|ATL:85-89 SAC:90-94 MIN:95-95 ORL:97-97
+Jaylen Brown|96|22|BOS:16-24
+Robert Parish|53|83|BOS:76-93 CHA:94-95 CHI:96-96
+Deron Williams|84|09|UTA:05-09 BKN:10-14 DAL:15-16 CLE:17-17
+Drazen Petrovic|64|92|BKN:90-92
+Larry Johnson|69|92|CHA:91-95 NYK:96-00
+Kemba Walker|90|16|CHA:11-18 BOS:19-19 NYK:20-21 DAL:22-22
+Glen Rice|67|96|MIA:89-94 CHA:95-98 LAL:99-99 NYK:00-00 HOU:01-01 LAC:02-02
+Baron Davis|79|04|CHA:99-01 NOP:02-04 GSW:05-07 LAC:08-10 CLE:11-11 NYK:12-12
+Dell Curry|64|93|CHA:88-97 MIL:98-98 TOR:99-01
+Gerald Wallace|82|09|SAC:01-03 CHA:04-09 POR:10-10 BKN:11-12 BOS:13-13
+Joakim Noah|85|13|CHI:07-15 NYK:16-17 MEM:18-18 LAC:19-19
+DeMar DeRozan|89|16|TOR:09-17 SAS:18-20 CHI:21-23 SAC:24-24
+Zach LaVine|95|20|MIN:14-16 CHI:17-24
+Toni Kukoc|68|95|CHI:93-98 PHI:99-99 ATL:00-00 MIL:01-05
+Horace Grant|65|93|CHI:87-93 ORL:94-98 OKC:99-99 LAL:00-00
+Kevin Love|88|11|MIN:08-13 CLE:14-22 MIA:23-24
+Mark Price|64|92|CLE:86-94 WAS:95-95 GSW:96-96 ORL:97-97
+Brad Daugherty|65|91|CLE:86-93
+Zydrunas Ilgauskas|75|04|CLE:97-09 MIA:10-10
+Darius Garland|00|22|CLE:19-24
+Rolando Blackman|59|85|DAL:81-91 NYK:92-93
+Mark Aguirre|59|86|DAL:81-88 DET:89-92 LAC:93-93
+Michael Finley|73|00|PHX:95-96 DAL:97-04 SAS:05-08 BOS:09-09
+Jason Terry|77|06|ATL:99-03 DAL:04-11 BOS:12-12 BKN:13-13 SAC:14-14 HOU:15-15 MIL:16-16
+Shawn Marion|78|05|PHX:99-06 MIA:07-07 TOR:08-08 DAL:09-13 CLE:14-14
+Alex English|54|86|DEN:80-89 DAL:90-90
+Jamal Murray|97|23|DEN:16-24
+Aaron Gordon|95|20|ORL:14-19 DEN:20-24
+Chauncey Billups|76|05|BOS:97-97 DEN:98-98 MIN:00-01 DET:02-07 DEN:08-09 NYK:10-10 LAC:11-12 DET:13-13
+Joe Dumars|63|90|DET:85-98
+Richard Hamilton|78|05|WAS:99-01 DET:02-10 CHI:11-12
+Rasheed Wallace|74|03|WAS:95-95 POR:96-02 DET:03-08 BOS:09-09 NYK:12-12
+Bill Laimbeer|57|85|DET:81-93
+Andre Drummond|93|16|DET:12-18 CLE:19-19 LAL:20-20 PHI:21-21 CHI:22-23
+Chris Mullin|63|91|GSW:85-96 IND:97-00
+Tim Hardaway|66|93|GSW:89-95 MIA:96-00 DEN:01-01 IND:02-02
+Steve Francis|77|01|HOU:99-03 ORL:04-05 NYK:06-06
+Alperen Sengun|02|27|HOU:21-24
+Metta World Peace|79|03|CHI:99-00 IND:01-03 SAC:04-06 HOU:07-07 LAL:09-12 NYK:13-13
+Jermaine O'Neal|78|04|POR:96-99 IND:00-07 TOR:08-08 MIA:09-09 BOS:10-10 PHX:11-11 GSW:12-12
+Rik Smits|66|95|IND:88-99
+Danny Granger|83|08|IND:05-12 PHI:13-13 MIA:14-14
+Blake Griffin|89|13|LAC:10-17 DET:18-20 BKN:21-21 BOS:22-23
+DeAndre Jordan|88|15|LAC:08-17 DAL:18-18 BKN:19-20 LAL:21-21 PHI:22-22 DEN:23-23
+Elton Brand|79|05|CHI:99-00 LAC:01-07 PHI:08-11 DAL:12-12 ATL:13-13
+Lou Williams|86|17|PHI:05-11 ATL:12-13 TOR:14-14 LAL:15-15 HOU:16-16 LAC:17-19 ATL:20-21
+James Worthy|61|88|LAL:82-93
+Derek Fisher|74|08|LAL:96-03 GSW:04-05 UTA:06-06 LAL:07-11 OKC:12-12
+Marc Gasol|85|14|MEM:08-17 TOR:18-18 LAL:20-20
+Zach Randolph|81|11|POR:01-05 NYK:06-07 LAC:08-08 MEM:09-16 SAC:17-17
+Mike Conley|87|16|MEM:07-18 UTA:19-21 MIN:22-24
+Desmond Bane|98|22|MEM:20-24
+Shareef Abdur-Rahim|76|01|MEM:96-00 ATL:01-03 POR:04-04 SAC:05-07
+Chris Bosh|84|08|TOR:03-09 MIA:10-15
+Tyler Herro|00|25|MIA:19-24
+Khris Middleton|91|16|DET:12-12 MIL:13-23 WAS:24-24
+Glenn Robinson|73|00|MIL:94-01 ATL:02-02 PHI:03-04 SAS:05-05
+Michael Redd|79|06|MIL:00-11
+Stephon Marbury|77|02|MIN:96-97 BKN:98-00 PHX:01-02 NYK:03-07 BOS:08-08
+Sam Cassell|69|03|HOU:93-95 PHX:96-96 BKN:97-98 MIL:99-02 MIN:03-04 LAC:05-07 BOS:08-08
+Julius Randle|94|21|LAL:14-17 NOP:18-18 NYK:19-23 MIN:24-24
+Brandon Ingram|97|20|LAL:16-18 NOP:19-23 TOR:24-24
+David West|80|08|NOP:03-09 IND:11-14 SAS:15-15 GSW:16-17
+DeMarcus Cousins|90|15|SAC:10-16 NOP:17-17 GSW:18-18 LAL:19-19 LAC:20-20
+Allan Houston|71|00|DET:93-95 NYK:96-04
+John Starks|65|94|NYK:90-97 GSW:98-98 CHI:99-99 UTA:00-00
+Charles Oakley|63|92|CHI:85-87 NYK:88-97 TOR:98-00 CHI:01-01 WAS:02-02 HOU:03-03
+Josh Hart|95|24|LAL:17-18 NOP:19-19 DET:20-20 POR:21-21 NYK:22-24
+Shawn Kemp|69|95|OKC:89-96 CLE:97-98 POR:99-01 ORL:02-02
+Detlef Schrempf|63|94|DAL:85-88 IND:89-91 OKC:92-98 POR:99-00
+Serge Ibaka|89|12|OKC:09-15 ORL:16-16 TOR:17-18 LAC:19-21
+Lu Dort|99|23|OKC:19-24
+Nick Anderson|68|93|ORL:89-98 SAC:99-99 MEM:00-01
+Hedo Turkoglu|79|08|SAC:00-02 SAS:03-03 ORL:04-08 TOR:09-09 PHX:10-10 ORL:11-12 LAC:13-13
+Rashard Lewis|79|07|OKC:98-06 ORL:07-09 WAS:10-11 MIA:12-13
+Nikola Vucevic|90|18|PHI:11-11 ORL:12-20 CHI:21-23 BOS:24-24
+Maurice Cheeks|57|83|PHI:78-88 SAS:89-89 NYK:90-91 ATL:92-92 BKN:93-93
+Ben Simmons|96|18|PHI:16-20 BKN:21-24
+Amar'e Stoudemire|82|07|PHX:02-09 NYK:10-14 DAL:15-15
+Kevin Johnson|66|91|CLE:87-87 PHX:88-99
+Walter Davis|54|82|PHX:77-87 DEN:88-90 POR:91-91
+Tom Chambers|59|89|PHX:88-92 UTA:93-94
+LaMarcus Aldridge|85|13|POR:06-14 SAS:15-19 BKN:21-21
+Brandon Roy|84|09|POR:06-10 MIN:12-12
+Terry Porter|63|92|POR:85-94 MIN:95-96 SAS:97-97 MIA:98-98
+Arvydas Sabonis|64|95|POR:95-00 POR:02-03
+CJ McCollum|91|18|POR:13-20 NOP:21-24
+Peja Stojaković|77|03|SAC:98-05 IND:06-06 NOP:07-09 TOR:10-10 DAL:11-11
+Mike Bibby|78|03|MEM:98-00 SAC:01-07 ATL:08-10 WAS:11-11
+Vlade Divac|68|00|LAL:89-95 CHA:96-97 SAC:98-03 LAL:04-04
+Mitch Richmond|65|94|GSW:88-90 SAC:91-97 WAS:98-00 LAL:01-01
+Jason Williams|75|02|SAC:98-00 MEM:01-04 MIA:05-07
+Sean Elliott|68|94|SAS:89-93 DET:94-94 SAS:95-01
+Kyle Lowry|86|15|MEM:06-07 HOU:08-11 TOR:12-20 MIA:21-22 PHI:23-24
+Fred VanVleet|94|21|TOR:16-21 HOU:22-24
+Damon Stoudamire|73|97|TOR:95-97 POR:98-04 MEM:05-05 SAC:06-06 SAS:07-07
+Mark Eaton|57|89|UTA:82-92
+Andrei Kirilenko|81|04|UTA:01-10 MIN:12-12 BKN:13-13
+Gordon Hayward|90|16|UTA:10-16 BOS:17-19 CHA:20-23
+Jeff Hornacek|63|91|PHX:86-91 PHI:92-92 UTA:93-99
+Gilbert Arenas|82|05|GSW:01-02 WAS:03-09 ORL:10-10 MEM:11-11
+John Wall|90|15|WAS:10-18 HOU:20-20 LAC:22-22
+Bradley Beal|93|18|WAS:12-22 PHX:23-24
+Antawn Jamison|76|04|GSW:98-02 DAL:03-03 WAS:04-08 CLE:09-11 LAL:12-12`;
+const WMVP={90:'Michael Jordan',91:'Michael Jordan',92:'Charles Barkley',93:'Hakeem Olajuwon',94:'David Robinson',95:'Michael Jordan',96:'Karl Malone',97:'Michael Jordan',98:'Karl Malone',99:"Shaquille O'Neal",100:'Allen Iverson',101:'Tim Duncan',102:'Tim Duncan',103:'Kevin Garnett',104:'Steve Nash',105:'Steve Nash',106:'Dirk Nowitzki',107:'Kobe Bryant',108:'LeBron James',109:'LeBron James',110:'Derrick Rose',111:'LeBron James',112:'LeBron James',113:'Kevin Durant',114:'Stephen Curry',115:'Stephen Curry',116:'Russell Westbrook',117:'James Harden',118:'Giannis Antetokounmpo',119:'Giannis Antetokounmpo',120:'Nikola Jokić',121:'Nikola Jokić',122:'Joel Embiid',123:'Nikola Jokić',124:'Shai Gilgeous-Alexander'};
+const WSCR={90:'Michael Jordan',91:'Michael Jordan',92:'Michael Jordan',93:'David Robinson',94:"Shaquille O'Neal",95:'Michael Jordan',96:'Michael Jordan',97:'Michael Jordan',98:'Allen Iverson',99:"Shaquille O'Neal",100:'Allen Iverson',101:'Allen Iverson',102:'Tracy McGrady',103:'Tracy McGrady',104:'Allen Iverson',105:'Kobe Bryant',106:'Kobe Bryant',107:'LeBron James',108:'Dwyane Wade',109:'Kevin Durant',110:'Kevin Durant',111:'Kevin Durant',112:'Carmelo Anthony',113:'Kevin Durant',114:'Russell Westbrook',115:'Stephen Curry',116:'Russell Westbrook',117:'James Harden',118:'James Harden',119:'James Harden',120:'Stephen Curry',121:'Joel Embiid',122:'Joel Embiid',123:'Luka Dončić',124:'Shai Gilgeous-Alexander'};
+// a few real role players the legend list doesn't have (same format as the current-NBA rosters)
+const WX={'GSW2015':'Harrison Barnes,SF,80,23,82,w;Andrew Bogut,C,84,31,83,r;Shaun Livingston,PG,79,30,79,p;Festus Ezeli,C,83,26,78,r'};
+const WSLOT={PG:74,SG:77,SF:79,PF:81,C:83};
+const WFILL={PG:['p','s','g'],SG:['s','w','g'],SF:['w','f','x'],PF:['f','b','o'],C:['r','o','h']};
+const WMPG=[35,34,33,31,29,26,22,18,14,10,8,6,5];
+const wYr=v=>(v=+v)<50?2000+v:1900+v;
+const wSeas=y=>`${y}-${String((y+1)%100).padStart(2,'0')}`;
+const wNick=(tm,y)=>tm==='OKC'&&y<2008?'SuperSonics':tm==='WAS'&&y<1997?'Bullets':tm==='CHA'&&y>=2004&&y<2014?'Bobcats':tm==='NOP'&&y<2013?'Hornets':(FS[tm]||tm);
+const wTeamName=(tm,y)=>`${wSeas(y)} ${wNick(tm,y)}`;
+const wTeamCol=tm=>{const d=NBA30.find(x=>x[2]===tm);return d?d[3]:'#8a7a66'};
+let WLD=null,WNOW=null;const WC={};
+function wLegends(){if(WLD)return WLD;WLD=[];WLG.trim().split('\n').forEach(l=>{const [n,b,pr,st]=l.split('|');const j=NBA.findIndex(x=>x.n===n);if(j<0)return;const sts=st.split(' ').map(s=>{const m=s.match(/^([A-Z]{3}):(\d+)-(\d+)$/);return[m[1],wYr(m[2]),wYr(m[3])]});WLD.push({j,b:wYr(b),pr:wYr(pr),st:sts,deb:Math.min(...sts.map(s=>s[1]))})});return WLD}
+// a legend's ratings in a given season: his listed ratings are his prime, so he is lower when young and fades when old
+function wAgeR(r,age,ap){const ea=Math.round(27+(age-ap));let x=r.slice();
+ if(ea>27){for(let a=27;a<ea;a++)x=x.map((v,i)=>{const d=ageStep(a,i);return clamp(v+(d>0?d*clamp((99-v)/35,.1,1):d),25,99)})}
+ else if(ea<27){for(let a=Math.max(ea,17);a<27;a++)x=x.map((v,i)=>clamp(v-ageStep(a,i)*.8,25,99))}
+ return x.map(Math.round)}
+const W_P={a:72,e:1.9,k:48,r0:1.5,r1:.42,r2:12.5,gb:1.5};
+const wMkt=o=>clamp(2+W_P.k*Math.pow(Math.max(0,o-W_P.a)/(99-W_P.a),W_P.e),W_MIN,50);
+const wVet=a=>a>=37?.4:a>=36?.5:a>=35?.65:a>=34?.8:1;
+const wLag=a=>a<=22?-4:a<=24?-2.5:a<=26?-1:a<=29?0:a<=32?1:a<=35?2:3;
+function wPrice(o,rep,age,rk){const v=rk?clamp(W_P.r0+(o-70)*W_P.r1,W_P.r0,W_P.r2):Math.max(W_MIN,wMkt(rep)*wVet(age));return Math.round(v*10)/10}
+function wRng(seed){let s=seed>>>0||1;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const wHash=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function wParseRows(txt,tm,y,raw){return txt.split(';').map(e=>{const [n,pos,h,age,o,a]=e.split(',');const j=NBA.findIndex(x=>x.n===n);const r=fitR(j>=0?NBA[j].r:(ARCH[a]||ARCH.x),pos,raw?+o:Math.round(+o+Math.max(0,97-o)*.38));const g=+age;return{n,pos,h:+h,age:g,y,tm,r,o:ovrAt(r,pos),rep:ovrAt(r,pos)+wLag(g),rk:g<=23,leg:j}})}
+function wNowTeams(){if(WNOW)return WNOW;WNOW={};NOWD.trim().split('\n').forEach(l=>{WNOW[l.slice(0,3)]=wParseRows(l.slice(4),l.slice(0,3),W_Y1)});return WNOW}
+function wFiller(tm,y,i,rng){const pos=POS[Math.floor(rng()*5)];const a=rpickSeed(WFILL[pos],rng);const o=i===0?70+Math.floor(rng()*3):73+Math.floor(rng()*7);const r=fitR(ARCH[a],pos,o);const age=i===0?30+Math.floor(rng()*5):22+Math.floor(rng()*12);const hb=HB[pos];const h=hb[0]+Math.floor(rng()*(hb[1]-hb[0]+1));
+ const n=FN[Math.floor(rng()*FN.length)]+' '+LN[Math.floor(rng()*LN.length)];return{n,pos,h,age,y,tm,r,o:ovrAt(r,pos),rep:ovrAt(r,pos)-(age>=30?0:1),rk:false,leg:-1,fill:1}}
+const rpickSeed=(a,rng)=>a[Math.floor(rng()*a.length)];
+// every player on a team in a season, with that season's ratings and what his contract would be
+function wRoster(tm,y){const k=tm+y;if(WC[k])return WC[k];let L=[];
+ if(y>=W_Y1){L=wNowTeams()[tm].map(x=>({...x}));const rng=wRng(wHash(k));for(let i=0;i<2;i++)L.push(wFiller(tm,y,i,rng))}
+ else{wLegends().forEach(G=>{if(!G.st.some(s=>s[0]===tm&&y>=s[1]&&y<=s[2]))return;const [pos,h]=LHT[G.j];const age=y+1-G.b,ap=G.pr+1-G.b;const r=wAgeR(NBA[G.j].r,age,ap);const rp=y>G.deb?wAgeR(NBA[G.j].r,age-1,ap):r;
+   L.push({n:NBA[G.j].n,pos,h,age,y,tm,r,o:ovrAt(r,pos),rep:ovrAt(rp,pos),rk:y-G.deb<4,leg:G.j})});
+  if(WX[k])L=L.concat(wParseRows(WX[k],tm,y,1));
+  const rng=wRng(wHash(k));const need=Math.max(2,8-L.length);for(let i=0;i<need;i++)L.push(wFiller(tm,y,i,rng))}
+ L.sort((a,b)=>b.o-a.o);
+ L.forEach((p,i)=>{p.id=k+'|'+i;p.mpg=WMPG[Math.min(i,WMPG.length-1)];p.price=wPrice(p.o,p.rep,p.age,p.rk);p.tags=[];if(p.leg>=0){if(WMVP[y]===p.n)p.tags.push('MVP');if(WSCR[y]===p.n)p.tags.push('Scoring champ')}p.line=wLine(p)});
+ WC[k]=L;return L}
+// short stat line for a card, estimated from his ratings and minutes (fitted to the sim's own box scores)
+function wLine(p){const r=p.r,m=p.mpg/34,x=offS(r)-70,hh=p.h-78;let pts=7.97+.788*x+.0157*x*x-.0352*(r[2]-70)-.0049*(r[3]-70)-.0032*(r[4]-70);if(pts>22)pts=22+(pts-22)*.45;
+ const reb=8.11+.087*(r[7]-70)+.0206*(r[6]-70)+.1214*hh+.00305*(r[7]-70)*hh;const ast=3.73+.1413*(r[4]-70)+.004*(r[3]-70)+.0069*(r[9]-70)-.0572*x;
+ const fg=.3737+.0015*(r[0]-70)-.0019*(r[1]-70)-.0023*(r[2]-70)+.0039*hh+.0054*x;const q=v=>Math.round(v*10)/10;
+ return{pts:q(clamp(pts,1.5,33)*m),reb:q(clamp(reb,.8,15)*m),ast:q(clamp(ast,.5,11.5)*m),fg:q(clamp(fg,.36,.66)*100)}}
+// playing out of position: his height against the slot, and how far from his natural spot
+function wFit(p,slot){const r=p.r.slice();const d=p.h-WSLOT[slot];const st=posD(p.pos,slot);if(d<-2){const s=Math.min(14,(-d-2)*1.4);[0,6,7].forEach(i=>r[i]-=s)}else if(d>2){const s=Math.min(12,(d-2)*1.2);[3,4,5].forEach(i=>r[i]-=s)}
+ if(st)for(let i=0;i<10;i++)r[i]-=.8*st;return r.map(v=>clamp(Math.round(v),25,99))}
+const wFitO=(p,slot)=>ovrAt(wFit(p,slot),slot);
+// how many team-seasons each team had legends, so the wheel favors the loaded ones
+function wWeights(){if(wWeights.c)return wWeights.c;const c={};wLegends().forEach(G=>G.st.forEach(([tm,a,b])=>{for(let y=Math.max(a,1990);y<=Math.min(b,2024);y++)c[tm+y]=(c[tm+y]||0)+1}));const out=[];NBA30.forEach(d=>{for(let y=1990;y<=W_Y1;y++)out.push([d[2],y,y===W_Y1?7:1+Math.min(6,c[d[2]+y]||0)])});return wWeights.c=out}
+function wPickTS(seen,rng){const W=wWeights().filter(x=>!seen.includes(x[0]+x[1]));let t=W.reduce((s,x)=>s+x[2],0),u=(rng||Math.random)()*t;for(const x of W){u-=x[2];if(u<=0)return[x[0],x[1]]}return[W[0][0],W[0][1]]}
+// ---- the game ----
+const W_BENCH=()=>[['PG','p'],['SG','w'],['PF','f'],['C','r']].map(([pos,a])=>({pos,r:fitR(ARCH[a],pos,76)}));
+const W_BM=[17,18,17,18];
+const W_GSW=['Stephen Curry','Klay Thompson','Andre Iguodala','Harrison Barnes','Draymond Green'];
+let WGSW=null;const wRstGSW=()=>{WGSW=null};
+function wWarriors(){if(WGSW)return WGSW;const L=wRoster('GSW',2015);const slots=['PG','SG','SF','PF','C'];const f=nm=>L.find(p=>p.n===nm);WGSW=W_GSW.map((n,i)=>{const p=f(n);return{...p,slot:slots[i],r:wFit(p,slots[i]).map(v=>clamp(v+W_P.gb,25,99))}});return WGSW}
+function wMkSide(five){const C=chx();const mk=(n,pos,r,m,st,id)=>({p:{id,n,pos},b:{},r:r.map(x=>clamp(x+gauss()*C.f,25,99)),m,box:z(),st});
+ const pl=five.map((x,i)=>mk(x.n,x.slot,x.r,34,true,'s'+i));W_BENCH0.forEach((b,i)=>pl.push(mk('Bench '+(i+1),b.pos,b.r,W_BM[i],false,'b'+i)));return ctxFrom(pl)}
+let W_BENCH0=null;
+function wGame(A,B,aHome){if(!W_BENCH0)W_BENCH0=W_BENCH();const sLA=LA,sOff=COMOFF;LA=W_LA;COMOFF=1;try{const a=wMkSide(A),b=wMkSide(B);const g=aHome?simCore(a,b):simCore(b,a);return aHome?{us:g.hs,them:g.as,A:g.H,B:g.A}:{us:g.as,them:g.hs,A:g.A,B:g.H}}finally{LA=sLA;COMOFF=sOff}}
+// opponents for the 82-game season: made-up teams of every strength, tuned so a normal NBA team wins about half
+function wOpps(rng){const out=[];for(let k=0;k<29;k++){const sh=(rng()+rng()+rng()-1.5)*5.2;out.push(POS.map((pos,i)=>{const o=Math.round(81+sh+[3,1,0,-2,-4][i]+(rng()-.5)*4);const a=rpickSeed(WFILL[pos],rng);const r=fitR(ARCH[a],pos,o);return{n:'Opp',pos,slot:pos,r}}))}return out}
+function wSim(five,games,opts){opts=opts||{};const G=games||W_G;const GS=wWarriors();let w=0,pd=0,pts=0;const box=five.map(()=>[0,0,0]);
+ for(let g=0;g<G;g++){const x=wGame(five,GS,g%2===0);if(x.us>x.them)w++;pd+=x.us-x.them;x.A.pl.slice(0,5).forEach((q,i)=>{box[i][0]+=q.box[PTS];box[i][1]+=q.box[REB];box[i][2]+=q.box[AST]})}
+ return{w,g:G,pct:w/G,mar:pd/G,box:box.map(b=>b.map(v=>Math.round(v/G*10)/10))}}
+function wSeason(five,seed){const rng=wRng(seed||Math.floor(Math.random()*1e9));const opps=wOpps(rng);let w=0;for(let g=0;g<82;g++){const x=wGame(five,opps[g%29],g%2===0);if(x.us>x.them)w++}return w}
+const wPlay=w=>w>=70?'Historic season':w>=62?'Title favorite':w>=54?'Contender':w>=46?'Playoff team':w>=38?'Play-in team':'Lottery bound';
+
+// ---- 73-9: state, screens and actions ----
+let W7=null;
+function wLoad(){if(W7)return W7;let d=null;try{d=JSON.parse(localStorage.getItem(W_KEY)||'null')}catch(e){}W7=d&&d.v===1&&Array.isArray(d.hist)?d:{v:1,best:null,hist:[],run:null};return W7}
+function wSave(){try{localStorage.setItem(W_KEY,JSON.stringify(W7))}catch(e){}}
+const wM=v=>'$'+(Math.round(v*10)/10).toFixed(1)+'M';
+const wOpenSlots=R=>POS.filter(q=>!R.slots[q]);
+const wNewRun=()=>({bank:W_BANK,slots:{PG:null,SG:null,SF:null,PF:null,C:null},seen:[],cur:null,ph:'pick',res:null,respun:0});
+const wDup=(R,p)=>POS.some(q=>R.slots[q]&&R.slots[q].n===p.n);
+const wCanBuy=(R,p)=>!wDup(R,p)&&p.price<=R.bank-W_MIN*(wOpenSlots(R).length-1)+1e-9;
+function wSpinNow(R){const [tm,y]=wPickTS(R.seen);R.cur=[tm,y];R.seen.push(tm+y);ui.wsel=null}
+function wCurRoster(R){return R.cur?wRoster(R.cur[0],R.cur[1]):[]}
+const wPen=(s,q)=>{const d=wFitO(s,q)-s.o;return d<=-1?` · out of position (${d})`:''};
+function wFive(R){return POS.map(q=>{const s=R.slots[q];return{...s,slot:q,r:wFit(s,q)}})}
+function wFinish(){const W=wLoad(),R=W.run;if(!R)return;const five=wFive(R);const sv=wSim(five,W_G);const wins=wSeason(five);const res={w:wins,l:82-wins,play:wPlay(wins),pct:sv.pct,wg:sv.w,g:sv.g,mar:sv.mar,box:sv.box,t:Date.now()};
+ R.res=res;R.ph='done';const names=POS.map(q=>R.slots[q].n);W.hist.unshift({t:res.t,pct:res.pct,w:wins,mar:res.mar,five:POS.map(q=>[q,R.slots[q].n,R.slots[q].y,R.slots[q].o])});if(W.hist.length>30)W.hist.length=30;
+ res.best=!W.best||res.pct>W.best.pct;if(res.best)W.best={pct:res.pct,w:wins,mar:res.mar,t:res.t,five:W.hist[0].five};wSave();ui.wsel=null;render();window.scrollTo(0,0)}
+function wBack(){return `<button class="lnk" data-act="w73exit">← Back to ${S?'my league':'the start screen'}</button>`}
+function wDots(R){return `<span class="wdots" aria-label="${5-wOpenSlots(R).length} of 5 signed">${POS.map(q=>`<i class="${R.slots[q]?'on':''}"></i>`).join('')}</span>`}
+function wBar(R){return `<div class="wbar"><b class="wttl">73-9</b><button class="btn gh sm" data-act="w73restart">Start over</button>${wDots(R)}<span class="wmoney"><small>Remaining</small><b>${wM(R.bank)}</b></span></div>`}
+function wIntro(W){const b=W.best;return `${wBack()}<section class="court hero" style="margin-top:10px"><h1>73-9</h1><p>Build a starting five that can beat the 2015-16 Warriors, the team that went 73-9. Hard on purpose: most good builds land around 30 to 50%.</p></section>
+<div class="card"><h3>The rules</h3><ol class="steps">${[['Bankroll',`You have ${wM(W_BANK)} for five players.`],['Spin','The wheel lands on a random team and season, like 2017-18 Rockets. You sign one player from that roster, as he was that year.'],['Fill the five','One spin each for PG, SG, SF, PF and C. Anyone can fill any slot, but a player out of position gets worse.'],['Re-spin',`Don't like the roster? A re-spin costs ${wM(W_RESPIN)}.`],['Prices','Players cost what their contract would be that season. Young stars on rookie deals are bargains. Fading stars are overpaid. Old veterans sign near the minimum.']].map((s,i)=>`<li><b class="n">${i+1}</b><div><b>${s[0]}</b><br><span class="mute">${s[1]}</span></div></li>`).join('')}</ol><div class="bts"><button class="btn wide" data-act="w73start">Start the wheel</button></div></div>
+${b?`<div class="card"><h3>Your best</h3><p class="big" style="margin:0">${(b.pct*100).toFixed(1)}%</p><p class="mute small" style="margin:4px 0 0">${b.w}-${82-b.w} season · ${b.mar>0?'+':''}${b.mar.toFixed(1)} margin vs the Warriors<br>${esc(b.five.map(x=>x[1]+' ('+wSeas(x[2])+')').join(', '))}</p></div>`:''}
+${W.hist.length?`<div class="card"><h3>Past attempts</h3><ul class="list small">${W.hist.slice(0,10).map(h=>`<li><span>${new Date(h.t).toLocaleDateString([],{month:'short',day:'numeric'})} · ${h.w}-${82-h.w}</span><b>${(h.pct*100).toFixed(1)}%</b></li>`).join('')}</ul></div>`:''}`}
+function wSlotsCard(R){return `<div class="card" style="padding:8px 14px">${POS.map(q=>{const s=R.slots[q];return `<div class="slot" style="grid-template-columns:2.4em minmax(0,1fr) auto"><b>${q}</b>${s?`<span><b>${esc(s.n)}</b> <span class="mute small">${wSeas(s.y)} · ${s.o} OVR${s.rk?' · rookie deal':''}${wPen(s,q)}</span></span><span class="small">${wM(s.price)}</span>`:`<span class="mute">Open</span><span></span>`}</div>`}).join('')}</div>`}
+function wCard(R,p){const sel=ui.wsel===p.id,ok=wCanBuy(R,p),open=wOpenSlots(R);const ln=p.line;
+ const tags=[...p.tags.map(t=>`<span class="ctag">${esc(t)}</span>`),...(p.rk?['<span class="ctag" style="background:color-mix(in srgb,var(--good) 22%,var(--panel))">Rookie deal</span>']:[])].join('');
+ return `<div class="wcard${sel?' sel':''}${ok?'':' off'}"><button class="wmain" data-act="w73sel" data-arg="${esc(p.id)}" aria-expanded="${sel}"><span class="wtop"><span class="wmpg">${p.mpg} MPG</span><b class="wnm">${esc(p.n)}</b><span class="ovr t${tier(p.o)}" style="width:40px;height:40px;font-size:17px">${p.o}</span></span>
+ ${tags?`<span class="ctags" style="margin:2px 0">${tags}</span>`:''}<span class="small mute">${wSeas(p.y)} · age ${p.age} · ${p.pos} ${fmtH(p.h)}</span>
+ <span class="wln"><b>${ln.pts.toFixed(1)}</b> PPG · <b>${ln.reb.toFixed(1)}</b> RPG · <b>${ln.ast.toFixed(1)}</b> APG · <b>${ln.fg.toFixed(1)}</b> FG%</span>
+ <span class="wpr"><b>${wM(p.price)}</b> <span class="mute small">${(p.price/W_CAPM*100).toFixed(1)}% of cap${ok?'':wDup(R,p)?' · already on your team':' · can\'t afford'}</span></span></button>
+ ${sel&&ok?`<div class="wslots"><span class="small mute">Sign at</span>${open.map(q=>{const d=wFitO(p,q)-p.o;return `<button class="pchip" data-act="w73sign" data-arg="${q}~${esc(p.id)}">${q}${d<0?` <span class="small">(${d})</span>`:''}</button>`}).join('')}</div>`:''}</div>`}
+function wPick(W,R){const open=wOpenSlots(R);const C=wCurRoster(R);const re=R.bank-W_RESPIN>=W_MIN*open.length;
+ let body='';
+ if(!R.cur){body=`<div class="card"><h3>Spin ${6-open.length} of 5</h3><p class="mute">${open.length} slot${open.length>1?'s':''} open: ${open.join(', ')}. You can sign up to ${wM(R.bank-W_MIN*(open.length-1))} here.</p><div class="bts"><button class="btn wide" data-act="w73spin">Spin the wheel</button></div></div>`}
+ else if(ui.wspin){body=`<div class="card" style="text-align:center"><p class="kick">Spinning…</p><p class="big" id="wreel" style="margin:6px 0">${esc(ui.wspin.txt||'')}</p></div>`}
+ else{const [tm,y]=R.cur;const gr=POS.map(q=>[q,C.filter(p=>p.pos===q)]).filter(x=>x[1].length);
+  body=`<div class="card"><div class="thead" style="margin:0">${jersey(wTeamCol(tm),tm,52)}<div><p class="kick" style="margin:0">Spin ${6-open.length} of 5 · sign one</p><h2 style="margin:0">${esc(wTeamName(tm,y))}</h2></div></div><div class="bts" style="margin:10px 0 0"><button class="btn gh sm" data-act="w73respin" ${re?'':'disabled'}>Re-spin (${wM(W_RESPIN)})</button></div></div>
+  ${gr.map(([q,L])=>`<h4 class="sub">${q}</h4><div class="wgrid">${L.map(p=>wCard(R,p)).join('')}</div>`).join('')}`}
+ return `${wBack()}${wBar(R)}${wSlotsCard(R)}${body}`}
+function wDelta(a,b){const d=a-b;return (d>0?'+':'')+d.toFixed(1)}
+function wResult(W,R){const r=R.res,gs=wWarriors();const five=wFive(R);const beat=r.pct>=.5;
+ return `${wBack()}<div class="card" style="text-align:center;margin-top:10px"><p class="kick">Your season</p><p class="verdict v1" style="margin:0">${r.w}-${r.l}</p><p style="margin:0"><b>${esc(r.play)}</b></p></div>
+ <div class="card" style="text-align:center"><p class="kick">Win % vs the 2015-16 Warriors (${r.g} games)</p><p class="verdict ${beat?'':'v0'}" style="margin:0">${(r.pct*100).toFixed(1)}%</p><p style="margin:0" class="mute">${r.wg}-${r.g-r.wg} · ${r.mar>0?'+':''}${r.mar.toFixed(1)} points per game${beat?' · you beat them':''}</p>${r.best?'<p style="margin:8px 0 0"><span class="tro ring">New personal best</span></p>':''}</div>
+ <div class="card"><h3>Your five</h3><ul class="list small">${five.map((p,i)=>`<li><span><b>${p.slot}</b> ${esc(p.n)}<br><span class="mute">${wSeas(p.y)}${wPen(p,p.slot)}</span></span><span style="text-align:end">${wFitO(p,p.slot)} OVR<br><span class="mute">${r.box[i][0].toFixed(1)} pts</span></span></li>`).join('')}</ul><p class="mute small" style="margin:6px 0 0">Spent ${wM(W_BANK-R.bank)} of ${wM(W_BANK)}.</p></div>
+ <div class="card"><h3>The Warriors' five</h3><ul class="list small">${gs.map(p=>`<li><span><b>${p.slot}</b> ${esc(p.n)}</span><span>${p.o} OVR</span></li>`).join('')}</ul></div>
+ <div class="bts"><button class="btn" data-act="w73start">Try again</button><button class="btn gh" data-act="w73exit">Done</button></div>
+ ${W.best?`<p class="mute small">Personal best: ${(W.best.pct*100).toFixed(1)}% vs the Warriors.</p>`:''}`}
+function vW73(){const W=wLoad(),R=W.run;if(!R)return wIntro(W);if(R.ph==='sim')return `${wBack()}<div class="card" style="text-align:center"><p class="kick">Season in progress</p><p class="big" style="margin:6px 0">Simming…</p><p class="mute">82 games, then ${W_G} against the Warriors.</p></div>`;if(R.ph==='done')return wResult(W,R);return wPick(W,R)}
+Object.assign(ACT,{
+ w73open:()=>{wLoad();ui.modal=null;ui.w73=1;ui.wsel=null;render();window.scrollTo(0,0);wResume()},
+ w73exit:()=>{ui.w73=0;ui.wsel=null;render();window.scrollTo(0,0)},
+ w73start:()=>{const W=wLoad();W.run=wNewRun();ACT.w73spin();window.scrollTo(0,0)},
+ w73restart:()=>{const W=wLoad();W.run=null;wSave();ui.wsel=null;ui.wspin=null;render();window.scrollTo(0,0)},
+ w73spin:()=>{const W=wLoad(),R=W.run;if(!R||R.ph!=='pick'||ui.wspin)return;wSpinNow(R);wSave();
+  if(window.__SYNC||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches){render();return}
+  let n=0;const rs=()=>{const [t,y]=wPickTS([]);return wTeamName(t,y)};ui.wspin={txt:rs()};render();
+  const id=setInterval(()=>{n++;const el=$('wreel');if(n>=11||!el){clearInterval(id);ui.wspin=null;render();return}el.textContent=rs()},85)},
+ w73respin:()=>{const W=wLoad(),R=W.run;if(!R||R.ph!=='pick'||!R.cur||ui.wspin)return;if(R.bank-W_RESPIN<W_MIN*wOpenSlots(R).length)return toast('Not enough money left to re-spin');R.bank=Math.round((R.bank-W_RESPIN)*10)/10;R.respun++;ACT.w73spin()},
+ w73sel:a=>{ui.wsel=ui.wsel===a?null:a;const R=wLoad().run;const p=R&&wCurRoster(R).find(x=>x.id===a);if(p&&R&&!wCanBuy(R,p)){toast(wDup(R,p)?'He is already on your team':"You can't afford him with five spots to fill");ui.wsel=null}render()},
+ w73sign:a=>{const W=wLoad(),R=W.run;if(!R||R.ph!=='pick')return;const [q,id]=a.split('~');const p=wCurRoster(R).find(x=>x.id===id);if(!p||R.slots[q]||!wCanBuy(R,p))return;
+  R.slots[q]={id:p.id,n:p.n,pos:p.pos,h:p.h,age:p.age,y:p.y,tm:p.tm,r:p.r,o:p.o,price:p.price,rk:p.rk,leg:p.leg};R.bank=Math.round((R.bank-p.price)*10)/10;R.cur=null;ui.wsel=null;
+  if(!wOpenSlots(R).length){R.ph='sim';wSave();render();window.scrollTo(0,0);setTimeout(wFinish,60);return}
+  wSave();render();window.scrollTo(0,0)}
+});
+// a run that was cut off mid-sim picks up where it left off
+function wResume(){try{const R=wLoad().run;if(R&&R.ph==='sim'&&ui.w73)setTimeout(wFinish,60)}catch(e){}}
+
+function w73Card(){const b=wLoad().best;return `<div class="card"><h3>73-9 challenge</h3><p class="mute">Spin for a team and season, sign five players on $100M, and try to beat the 2015-16 Warriors.${b?` Your best: ${(b.pct*100).toFixed(1)}%.`:''}</p><button class="btn gh" data-act="w73open">Play 73-9</button></div>`}
+
 function dedupeDC(t){if(!t||!t.dc)return;const seen=new Set();for(let d=0;d<3;d++)POS.forEach(q=>{const a=t.dc[q]||(t.dc[q]=[]);const id=a[d];if(id==null)return;if(seen.has(id))a[d]=null;else seen.add(id)});POS.forEach(q=>{t.dc[q]=t.dc[q].filter(x=>x!=null)})}
 function setSlot(q,i,id){const t=UT();const dc=t.dc;let from=null;POS.forEach(o=>{const k=dc[o].indexOf(id);if(k>=0&&(!from||k<from[1]))from=[o,k]});
  if(from&&from[0]===q&&from[1]===i){dedupeDC(t);return fixSM(t)}
@@ -2045,7 +2431,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-tip]');if
 addEventListener('scroll',()=>{tipEl.hidden=true},true);
 document.addEventListener('change',e=>{if(e.target.id==='ttm'&&ui.tr){ui.tr={tid:+e.target.value,g:ui.tr.g,r:[],gp:ui.tr.gp,rp:[],m:'make',sp:ui.tr.sp};render();return}const cmk=e.target.dataset&&e.target.dataset.cm;if(cmk&&S){const fid=e.target.id;ACT.comSet(cmk+':'+e.target.value);const el=$(fid);if(el)el.focus();return}if(e.target.id==='sh'||e.target.id==='sw')save();const fc=e.target.dataset&&e.target.dataset.fc;if(fc){const p=P(+fc);if(p){p.fc=e.target.value;toast(`${p.n}: ${FOC[p.fc].n}`);go()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal){ui.modal=null;render()}});
-window.__G={FTX,mkP:n=>mkProspects(n),boardVal:(p,t)=>boardVal(p,t),simX:{ctx,ctxFrom,aiPick,simCore,lgOf,genR,mins9,BASE10,zz:()=>z(),setLA:v=>{LA=v}},tagsX:p=>careerTags(p),agingOf,develop,tPowX:t=>tPow(t),cpuBuildX:o=>cpuBuild(o),SIM,CHX,tOvr,dcMinutes,genR,posFromFrame,autoFrame,get S(){return S},ACT,render,project,buildFinal,newBuild,NBA,ROST,rc,ovrAt,catsR,K0,vScore,badgesOf,pickBadges,BADGES,cpuTrades,hofScore};
+window.__G={w73:{wRoster,wSim,wSeason,wWarriors,wPickTS,wFit,wFitO,wLegends},FTX,mkP:n=>mkProspects(n),boardVal:(p,t)=>boardVal(p,t),simX:{ctx,ctxFrom,aiPick,simCore,lgOf,genR,mins9,BASE10,zz:()=>z(),setLA:v=>{LA=v}},tagsX:p=>careerTags(p),agingOf,develop,tPowX:t=>tPow(t),cpuBuildX:o=>cpuBuild(o),SIM,CHX,tOvr,dcMinutes,genR,posFromFrame,autoFrame,get S(){return S},ACT,render,project,buildFinal,newBuild,NBA,ROST,rc,ovrAt,catsR,K0,vScore,badgesOf,pickBadges,BADGES,cpuTrades,hofScore};
 (async()=>{let raw=null;try{raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(await ungz(raw));if(p&&p.teams&&p.v>=3)S=p}}catch(e){S=null;if(raw){try{localStorage.setItem(KEY+'-unreadable',raw)}catch(e2){}}}
 try{if(S&&(S.v||3)<SV)await backup('Before update');migrate();if(S&&S.teams&&S.teams[S.user]){dedupeDC(S.teams[S.user]);fixSM(S.teams[S.user])}}catch(e){console.error(e)}
 render();initCloud();aiInit()})();
