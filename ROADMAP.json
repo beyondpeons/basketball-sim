@@ -1,12 +1,53 @@
 {
-  "how_to_use": "Items are in priority order. A scheduled run takes the first item with status todo, builds it in one small pull request, then sets it to done. Items marked needs-owner wait for the owner to decide.",
+  "how_to_use": "Items are in priority order. A scheduled run fixes open GitHub issues first, then takes the first item with status todo, builds it in one small pull request, and sets it to done. Big items can be split: ship a solid first part and add the rest back as a new todo. Items marked needs-owner wait for the owner.",
+  "vision": "An all-in-one, fun NBA app for one person, played on an Android phone, often offline. He loves: GOATED (build a player from legends' ratings under a budget), GOATED-style leagues, the 73-9 game (build a team to beat the 2015-16 Warriors), custom-drafting legends and current players like old NBA 2K, running CPU leagues to see how his team does, and Kenny's NBA 2K rebuild videos. He loves stats and realism checked against real NBA numbers. Keep it mobile-first and fast, no pop-ups, no unprompted prompts, no injuries, no All-Star weekend. Player ratings for real players are rough estimates for fun.",
+  "owner_choices": {
+    "build_first": ["73-9 Warriors challenge", "Kenny-style rebuilds"],
+    "73-9_format": "Both: a 7-game series against the 2015-16 Warriors, and a full 82-game season to beat 73-9 followed by a series against them.",
+    "rebuild_style": "Preset challenges (for example: title within 5 seasons, or no trades allowed)."
+  },
   "items": [
+    {
+      "id": "warriors-series",
+      "status": "todo",
+      "title": "73-9 challenge, part 1: build a team to beat the 2015-16 Warriors in a 7-game series",
+      "details": "A separate mini-game reachable from the start screen and the Menu, saved apart from the league so it never touches league saves. Add the 2015-16 Warriors (Curry, Thompson, Green, Barnes, Bogut, Iguodala, Livingston, Ezeli, Speights, Barbosa, Rush, Varejao, Clark) at their 2016 ratings, reusing NBA legend data where the player exists and ARCH templates otherwise. The player builds an 8-man roster from the 266 legends under a budget using each legend's price (the c field), GOATED-style, with a few random franchise rolls or a free pick list. Then sim a best-of-7 with box scores, keep his best result and a short history of attempts.",
+      "done_when": "From a fresh app you can build a team, play the 7-game series, see the box scores and result, and your best result is remembered after a reload. A well-built team wins sometimes, a weak one rarely."
+    },
+    {
+      "id": "rebuild-challenges",
+      "status": "todo",
+      "title": "Kenny-style rebuild challenges with preset goals",
+      "details": "When starting a league (best with Current NBA or All-time franchises), offer preset challenges: Title in 5 seasons (start as one of the 5 worst teams), No trades (draft and free agency only, trades disabled), Youth movement (win 50 games with only players 25 or younger in the rotation), Cellar to playoffs (make the playoffs next season with a bottom-3 team). Show a challenge card on Home with the goal, deadline and progress each season, and a clear success or failure result in the season recap. Keep a list of completed challenges.",
+      "done_when": "Each preset can be picked at league start, its rules apply, progress shows on Home, and success or failure is recorded."
+    },
+    {
+      "id": "warriors-season",
+      "status": "todo",
+      "title": "73-9 challenge, part 2: beat 73-9 in a full season, then face the Warriors",
+      "details": "Extend the 73-9 challenge: the built team plays a full 82-game season in a 30-team league that includes the 2015-16 Warriors, tracking the chase for 74 wins, then plays a best-of-7 against the Warriors. Show season record vs 73-9 along the way.",
+      "done_when": "You can play the full season and the series, with the record chase shown on screen and the best result remembered."
+    },
     {
       "id": "nba-scoring",
       "status": "todo",
       "title": "Tame scoring leaders in the Current NBA league",
       "details": "In the Current NBA league type, the top scorers average 33-35 points (Brunson, SGA, Curry). Real leaders are around 30-33. Adjust the roster ratings in nowRosters()/NOWD or their usage shape so the leader lands at 30-33 without changing the classic Build-a-GOAT engine numbers.",
       "done_when": "A full simulated Current NBA season has a scoring leader between 30 and 33.5 PPG over two test seasons, and tests/audit.py 2 still reads OK."
+    },
+    {
+      "id": "custom-draft",
+      "status": "todo",
+      "title": "2K-style custom draft options",
+      "details": "Before an all-time fantasy draft, let the player choose the pool (legends only, current players only, or both), the number of rounds (8-13) and his draft slot (random or a chosen pick). Current players come from the Current NBA data.",
+      "done_when": "The options appear on the start screen when All-time fantasy draft is chosen and each combination works end to end."
+    },
+    {
+      "id": "rebuild-report-card",
+      "status": "todo",
+      "title": "Rebuild report card",
+      "details": "Each offseason, grade the user's moves (draft picks, trades, signings) and show team progress season by season, like a rebuild video recap.",
+      "done_when": "The offseason recap shows a grade with reasons, and a season-by-season progress view exists."
     },
     {
       "id": "eras",
@@ -49,13 +90,6 @@
       "title": "Time machine series",
       "details": "Play a best-of-7 exhibition between the user's current team and one of their past title teams, or the best team in league history, using the players' ratings from those seasons. It must not change league stats or records.",
       "done_when": "The series can be played from the History tab and leaves league stats untouched."
-    },
-    {
-      "id": "fantasy-draft-options",
-      "status": "todo",
-      "title": "Options for the all-time fantasy draft",
-      "details": "Before the draft, let the user choose rounds (8-13), whether current players are in the pool, and their draft slot (random or a chosen pick).",
-      "done_when": "The options appear on the start screen when All-time fantasy draft is chosen and work end to end."
     },
     {
       "id": "nba-2026-27-rosters",
