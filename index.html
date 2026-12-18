@@ -276,7 +276,7 @@ table.st td,table.st th{padding:6px 6px}
 
 .wbar{position:sticky;top:64px;z-index:3;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 12px;margin:10px 0 12px}
 .wbar .wttl{font:400 28px/1 Anton,Impact,sans-serif}
-.wbar .btn.gh{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent);min-height:36px;padding:0 10px}
+.wbar .btn.gh{background:transparent;box-shadow:none;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent);min-height:36px;padding:0 10px}
 .wdots{display:flex;gap:5px;flex:1;justify-content:center}.wdots i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid color-mix(in srgb,var(--bg) 55%,transparent)}.wdots i.on{background:var(--acc);border-color:var(--acc)}
 .wmoney{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.wmoney small{font-size:11px;opacity:.75}.wmoney b{font:400 22px/1 Anton,sans-serif;white-space:nowrap}
 .wgrid{display:grid;gap:8px;margin:0 0 10px}
@@ -2023,7 +2023,7 @@ function vAudit(){const A=ui.aud;const run=A&&A.st==='run';
 function comCard(){const c=comV();return COMK.map(([k,l,w])=>{const v=+(c[k]||0);return `<div class="comr"><label for="cm-${k}">${l}: <b>${w[v+2]}</b></label><input type="range" id="cm-${k}" min="-2" max="2" step="1" value="${v}" data-cm="${k}" aria-valuetext="${w[v+2]}"></div>`}).join('')+(comOn()?'<div class="bts"><button class="btn gh sm" data-act="comReset">Reset to NBA defaults</button></div>':'')}
 function teamCard(){const u=UT();return `<div class="card"><h3>Your team</h3><p class="mute small" style="margin:0 0 8px">Now: <b>${esc(tn(u))}</b>, shown as <b>${esc(u.ab)}</b></p><label for="tcity">City or region <span class="mute">(optional)</span></label><input id="tcity" value="${esc(u.city||'')}" maxlength="20" autocomplete="off"><label for="tnick" style="margin-top:8px">Team name <span class="mute">(the short name)</span></label><input id="tnick" value="${esc(u.name||'')}" maxlength="14" autocomplete="off"><div class="bts"><button class="btn gh" data-act="renameTeam">Save team name</button></div><p class="mute small" style="margin:4px 0 0">Old news and past titles keep the old name, like real franchise history.</p></div>`}
 // What's new: newest first. Every change adds one short line here for the owner.
-const WHATS=[['Dec 18, 2026','73-9 now has a daily board (everyone gets the same spins each day and your best of the day is kept) and a best-of-7 series against the Warriors with a box score for every game. Find both in the 73-9 challenge.'],['Dec 18, 2026','73-9 results now show the best squad you could have signed from your spins, with the swaps that would have helped most, plus fit notes and a Copy result button. Also fixed: out-of-position players showed too low an OVR on the results screen.'],['Dec 18, 2026','A fresh look: softer cards with a little depth, nicer buttons, a clearer bottom bar, tidier tables and headings, and a more readable scoreboard in dark mode.'],['Dec 18, 2026','New: rebuild challenges. When you start a Current NBA or All-time franchises league, pick Title in 5 seasons, No trades, Youth movement or Cellar to playoffs. Your goal and progress show on Home, and the season recap tells you if you pulled it off.'],['Dec 18, 2026','New: the 73-9 challenge. Spin for a random team and season, sign five players on $100M, and try to beat the 2015-16 Warriors. Open it from the start screen or the Menu.'],['Dec 18, 2026','New league types: all-time franchises, an all-time fantasy draft, and current NBA rosters. The game also works offline now.'],['Dec 17, 2026','MVP voting now uses Game Score, rebound leaders are more realistic, and backups get bench minutes by how good they are.']];
+const WHATS=[['Dec 18, 2026','73-9 cards now carry real badges: MVP, Finals MVP, Defensive Player of the Year, scoring champ and All-NBA 1st, 2nd or 3rd team (three at most). Older seasons also got more real role players from 1995-96 to 1997-98, like Mookie Blaylock, Terrell Brandon and Dale Davis. The MVP and scoring champ badges were missing on old seasons before. The wheel no longer lands on seasons before a team existed, and the Start over button in 73-9 is readable again.'],['Dec 18, 2026','73-9 now has a daily board (everyone gets the same spins each day and your best of the day is kept) and a best-of-7 series against the Warriors with a box score for every game. Find both in the 73-9 challenge.'],['Dec 18, 2026','73-9 results now show the best squad you could have signed from your spins, with the swaps that would have helped most, plus fit notes and a Copy result button. Also fixed: out-of-position players showed too low an OVR on the results screen.'],['Dec 18, 2026','A fresh look: softer cards with a little depth, nicer buttons, a clearer bottom bar, tidier tables and headings, and a more readable scoreboard in dark mode.'],['Dec 18, 2026','New: rebuild challenges. When you start a Current NBA or All-time franchises league, pick Title in 5 seasons, No trades, Youth movement or Cellar to playoffs. Your goal and progress show on Home, and the season recap tells you if you pulled it off.'],['Dec 18, 2026','New: the 73-9 challenge. Spin for a random team and season, sign five players on $100M, and try to beat the 2015-16 Warriors. Open it from the start screen or the Menu.'],['Dec 18, 2026','New league types: all-time franchises, an all-time fantasy draft, and current NBA rosters. The game also works offline now.'],['Dec 17, 2026','MVP voting now uses Game Score, rebound leaders are more realistic, and backups get bench minutes by how good they are.']];
 const whatsCard=()=>`<div class="card"><h3>What's new</h3><ul class="list small">${WHATS.slice(0,6).map(([d,t])=>`<li><span><b>${esc(d)}:</b> ${esc(t)}</span></li>`).join('')}</ul></div>`;
 function vMenu(){const ch=(S&&S.cfg&&S.cfg.chaos)||'real';return `<h2>Menu</h2>${S?teamCard():''}${whatsCard()}${w73Card()}${chMenuCard()}${S?`<div class="card"><h3>Realism vs chaos</h3><div class="seg sm" role="group" aria-label="Realism vs chaos">${CHL.map(([k,l])=>`<button class="${ch===k?'on':''}" data-act="setChaos" data-arg="${k}" aria-pressed="${ch===k}">${l}</button>`).join('')}</div><p class="mute small" style="margin:8px 0 0">${CHL.find(x=>x[0]===ch)[2]} Changes take effect from the next game.</p></div>${S?`<div class="card"><h3>League rules</h3><p style="margin:0">Roster slots<br><span class="mute small">2 GOATs, then Specialists, Role players and Bench</span></p><div class="seg sm" role="group" aria-label="Roster slots" style="margin:6px 0 12px"><button data-act="setSlots" data-arg="on" aria-pressed="${capsOn()}">On</button><button data-act="setSlots" data-arg="off" aria-pressed="${!capsOn()}">Off</button></div><p style="margin:0">Expansion drafts can take my players<br><span class="mute small">${S.conv?'At the switch to 30 teams, any of your players over the slot limits go into the draft. ':''}In later expansions, a new team can take one player outside your top 8.</span></p><div class="seg sm" role="group" aria-label="Include my team in expansion drafts" style="margin:6px 0 0"><button data-act="setUxd" data-arg="1" aria-pressed="${!!(S.cfg&&S.cfg.uxd)}">Yes</button><button data-act="setUxd" data-arg="0" aria-pressed="${!(S.cfg&&S.cfg.uxd)}">No</button></div><p class="mute small" style="margin:8px 0 0">${S.conv?`When Season ${S.year+(S.phase==='setup'?0:1)} starts, the league rebrands with NBA franchises and grows to 30 teams through an expansion draft. `:''}The league adds two teams every 20 seasons${S.teams.length>=40?' (it is at the 40-team maximum)':`, next in Season ${S.year+((21-S.year%20)%20||20)}`}.</p></div>`:''}<div class="card"><h3>Commissioner settings</h3><p class="mute small" style="margin:0 0 6px">Nudge the league's style. These change games from now on. Your build's career verdict always uses NBA defaults.</p>${comCard()}</div><div class="card"><h3>Sim audit</h3><p class="mute">Run a test season on a copy of your league and see how scoring, shooting, close games and stat leaders stack up against the real NBA.</p><button class="btn gh" data-act="audit">Open sim audit</button></div>`:''}<div class="card"><h3>Save</h3><p class="mute">${esc(cState)}. Progress saves after every action.</p><div class="bts">${window.__SA?'<button class="btn gh" data-act="fileSave">Save league to a file</button><button class="btn gh" data-act="fileLoad">Load a league file</button>':''}<button class="btn gh" data-act="copySave">Copy save code</button></div><input type="file" id="impf" accept=".goat,.txt,.json,application/octet-stream,text/plain" hidden><label for="imp">Load a save code</label><textarea id="imp" placeholder="Paste a save code here"></textarea><div class="bts"><button class="btn gh" data-act="loadSave">Load save</button></div>${S?bkCard():''}</div>
  <div class="card"><h3>Tips</h3><ul class="list"><li>Prices climb fast: a 99 is 47, a 90 is 29, an 80 is 15 and a 70 is 6. Two elite picks plus three bargains is a common shape.</li><li>Punt bonus: take a Shooting or Playmaking legend rated 50 or lower and your cap goes up by 5 for each, up to 110. Made for bigs and defenders.</li><li>Each pick also brings that legend's sub-ratings, like mid-range and 3PT for shooting.</li><li>Height and weight only set position and look. They don't change ratings.</li><li>Stars take the most shots, but efficiency drops when one player carries too much of the load.</li><li>Great passers create better shots for everyone. IQ matters late in close games and on team defense.</li><li>Elite finishers get to the line more and get blocked less. One great rebounder or rim protector lifts the whole team.</li><li>Coaches rest starters in blowouts and sit players in foul trouble. Six fouls and you're out.</li></ul></div>
@@ -2378,12 +2378,141 @@ Bradley Beal|93|18|WAS:12-22 PHX:23-24
 Antawn Jamison|76|04|GSW:98-02 DAL:03-03 WAS:04-08 CLE:09-11 LAL:12-12`;
 const WMVP={90:'Michael Jordan',91:'Michael Jordan',92:'Charles Barkley',93:'Hakeem Olajuwon',94:'David Robinson',95:'Michael Jordan',96:'Karl Malone',97:'Michael Jordan',98:'Karl Malone',99:"Shaquille O'Neal",100:'Allen Iverson',101:'Tim Duncan',102:'Tim Duncan',103:'Kevin Garnett',104:'Steve Nash',105:'Steve Nash',106:'Dirk Nowitzki',107:'Kobe Bryant',108:'LeBron James',109:'LeBron James',110:'Derrick Rose',111:'LeBron James',112:'LeBron James',113:'Kevin Durant',114:'Stephen Curry',115:'Stephen Curry',116:'Russell Westbrook',117:'James Harden',118:'Giannis Antetokounmpo',119:'Giannis Antetokounmpo',120:'Nikola Jokić',121:'Nikola Jokić',122:'Joel Embiid',123:'Nikola Jokić',124:'Shai Gilgeous-Alexander'};
 const WSCR={90:'Michael Jordan',91:'Michael Jordan',92:'Michael Jordan',93:'David Robinson',94:"Shaquille O'Neal",95:'Michael Jordan',96:'Michael Jordan',97:'Michael Jordan',98:'Allen Iverson',99:"Shaquille O'Neal",100:'Allen Iverson',101:'Allen Iverson',102:'Tracy McGrady',103:'Tracy McGrady',104:'Allen Iverson',105:'Kobe Bryant',106:'Kobe Bryant',107:'LeBron James',108:'Dwyane Wade',109:'Kevin Durant',110:'Kevin Durant',111:'Kevin Durant',112:'Carmelo Anthony',113:'Kevin Durant',114:'Russell Westbrook',115:'Stephen Curry',116:'Russell Westbrook',117:'James Harden',118:'James Harden',119:'James Harden',120:'Stephen Curry',121:'Joel Embiid',122:'Joel Embiid',123:'Luka Dončić',124:'Shai Gilgeous-Alexander'};
-// a few real role players the legend list doesn't have (same format as the current-NBA rosters)
-const WX={'GSW2015':'Harrison Barnes,SF,80,23,82,w;Andrew Bogut,C,84,31,83,r;Shaun Livingston,PG,79,30,79,p;Festus Ezeli,C,83,26,78,r'};
+// Awards by season start, one line each: yy|All-NBA 1st|2nd|3rd|Defensive Player of the Year|Finals MVP (MVP and Scoring champ are in the tables above)
+const WAWD=`90|Karl Malone,Charles Barkley,David Robinson,Michael Jordan,Magic Johnson|Dominique Wilkins,Chris Mullin,Patrick Ewing,Kevin Johnson,Clyde Drexler|James Worthy,Bernard King,Hakeem Olajuwon,John Stockton,Joe Dumars|Dennis Rodman|Michael Jordan
+91|Karl Malone,Chris Mullin,David Robinson,Michael Jordan,Clyde Drexler|Scottie Pippen,Charles Barkley,Patrick Ewing,Tim Hardaway,John Stockton|Dennis Rodman,Kevin Willis,Brad Daugherty,Mark Price,Kevin Johnson|David Robinson|Michael Jordan
+92|Charles Barkley,Karl Malone,Hakeem Olajuwon,Michael Jordan,Mark Price|Dominique Wilkins,Larry Johnson,Patrick Ewing,John Stockton,Joe Dumars|Scottie Pippen,Derrick Coleman,David Robinson,Tim Hardaway,Drazen Petrovic|Hakeem Olajuwon|Michael Jordan
+93|Scottie Pippen,Karl Malone,Hakeem Olajuwon,John Stockton,Latrell Sprewell|Shawn Kemp,Charles Barkley,David Robinson,Mitch Richmond,Kevin Johnson|Derrick Coleman,Dominique Wilkins,Shaquille O'Neal,Mark Price,Gary Payton|Hakeem Olajuwon|Hakeem Olajuwon
+94|Karl Malone,Scottie Pippen,David Robinson,John Stockton,Penny Hardaway|Charles Barkley,Shawn Kemp,Shaquille O'Neal,Gary Payton,Mitch Richmond|Detlef Schrempf,Dennis Rodman,Hakeem Olajuwon,Reggie Miller,Clyde Drexler|Dikembe Mutombo|Hakeem Olajuwon
+95|Scottie Pippen,Karl Malone,David Robinson,Michael Jordan,Penny Hardaway|Shawn Kemp,Grant Hill,Hakeem Olajuwon,Gary Payton,John Stockton|Charles Barkley,Juwan Howard,Shaquille O'Neal,Mitch Richmond,Reggie Miller|Gary Payton|Michael Jordan
+96|Karl Malone,Grant Hill,Hakeem Olajuwon,Michael Jordan,Tim Hardaway|Scottie Pippen,Glen Rice,Patrick Ewing,Gary Payton,Mitch Richmond|Anthony Mason,Vin Baker,Shaquille O'Neal,John Stockton,Penny Hardaway|Dikembe Mutombo|Michael Jordan
+97|Karl Malone,Tim Duncan,Shaquille O'Neal,Michael Jordan,Gary Payton|Grant Hill,Vin Baker,David Robinson,Tim Hardaway,Rod Strickland|Scottie Pippen,Glen Rice,Dikembe Mutombo,Mitch Richmond,Reggie Miller|Dikembe Mutombo|Michael Jordan
+98|Karl Malone,Tim Duncan,Alonzo Mourning,Allen Iverson,Jason Kidd|Chris Webber,Grant Hill,Shaquille O'Neal,Gary Payton,Tim Hardaway|Kevin Garnett,Antonio McDyess,Hakeem Olajuwon,Kobe Bryant,John Stockton|Alonzo Mourning|Tim Duncan
+99|Tim Duncan,Kevin Garnett,Shaquille O'Neal,Jason Kidd,Gary Payton|Karl Malone,Grant Hill,Alonzo Mourning,Allen Iverson,Kobe Bryant|Chris Webber,Vince Carter,David Robinson,Eddie Jones,Stephon Marbury|Alonzo Mourning|Shaquille O'Neal
+00|Tim Duncan,Chris Webber,Shaquille O'Neal,Allen Iverson,Jason Kidd|Kevin Garnett,Vince Carter,Dikembe Mutombo,Kobe Bryant,Tracy McGrady|Karl Malone,Dirk Nowitzki,David Robinson,Gary Payton,Ray Allen|Dikembe Mutombo|Shaquille O'Neal
+01|Tim Duncan,Tracy McGrady,Shaquille O'Neal,Jason Kidd,Kobe Bryant|Kevin Garnett,Chris Webber,Dirk Nowitzki,Gary Payton,Allen Iverson|Ben Wallace,Jermaine O'Neal,Dikembe Mutombo,Paul Pierce,Steve Nash|Ben Wallace|Shaquille O'Neal
+02|Tim Duncan,Kevin Garnett,Shaquille O'Neal,Kobe Bryant,Tracy McGrady|Dirk Nowitzki,Chris Webber,Ben Wallace,Jason Kidd,Allen Iverson|Paul Pierce,Jamal Mashburn,Jermaine O'Neal,Stephon Marbury,Steve Nash|Ben Wallace|Tim Duncan
+03|Kevin Garnett,Tim Duncan,Shaquille O'Neal,Kobe Bryant,Jason Kidd|Jermaine O'Neal,Peja Stojaković,Ben Wallace,Sam Cassell,Tracy McGrady|Dirk Nowitzki,Metta World Peace,Yao Ming,Michael Redd,Baron Davis|Metta World Peace|Chauncey Billups
+04|Tim Duncan,Dirk Nowitzki,Shaquille O'Neal,Allen Iverson,Steve Nash|LeBron James,Kevin Garnett,Amar'e Stoudemire,Dwyane Wade,Ray Allen|Tracy McGrady,Shawn Marion,Ben Wallace,Kobe Bryant,Gilbert Arenas|Ben Wallace|Tim Duncan
+05|LeBron James,Dirk Nowitzki,Shaquille O'Neal,Kobe Bryant,Steve Nash|Elton Brand,Tim Duncan,Ben Wallace,Chauncey Billups,Dwyane Wade|Shawn Marion,Carmelo Anthony,Yao Ming,Allen Iverson,Gilbert Arenas|Ben Wallace|Dwyane Wade
+06|Dirk Nowitzki,Tim Duncan,Amar'e Stoudemire,Steve Nash,Kobe Bryant|LeBron James,Chris Bosh,Yao Ming,Gilbert Arenas,Tracy McGrady|Kevin Garnett,Carmelo Anthony,Dwight Howard,Dwyane Wade,Chauncey Billups|Marcus Camby|Tony Parker
+07|Kevin Garnett,LeBron James,Dwight Howard,Kobe Bryant,Chris Paul|Dirk Nowitzki,Tim Duncan,Amar'e Stoudemire,Steve Nash,Deron Williams|Carlos Boozer,Paul Pierce,Yao Ming,Tracy McGrady,Manu Ginobili|Kevin Garnett|Paul Pierce
+08|Dirk Nowitzki,LeBron James,Dwight Howard,Kobe Bryant,Dwyane Wade|Paul Pierce,Tim Duncan,Yao Ming,Brandon Roy,Chris Paul|Pau Gasol,Carmelo Anthony,Shaquille O'Neal,Chauncey Billups,Tony Parker|Dwight Howard|Kobe Bryant
+09|Kevin Durant,LeBron James,Dwight Howard,Kobe Bryant,Dwyane Wade|Carmelo Anthony,Dirk Nowitzki,Amar'e Stoudemire,Deron Williams,Steve Nash|Pau Gasol,Tim Duncan,Andrew Bogut,Joe Johnson,Brandon Roy|Dwight Howard|Kobe Bryant
+10|Kevin Durant,LeBron James,Dwight Howard,Kobe Bryant,Derrick Rose|Pau Gasol,Dirk Nowitzki,Amar'e Stoudemire,Dwyane Wade,Russell Westbrook|LaMarcus Aldridge,Zach Randolph,Al Horford,Manu Ginobili,Chris Paul|Dwight Howard|Dirk Nowitzki
+11|LeBron James,Kevin Durant,Dwight Howard,Kobe Bryant,Chris Paul|Kevin Love,Blake Griffin,Andrew Bynum,Tony Parker,Russell Westbrook|Carmelo Anthony,Dirk Nowitzki,Tyson Chandler,Dwyane Wade,Rajon Rondo|Tyson Chandler|LeBron James
+12|LeBron James,Kevin Durant,Tim Duncan,Kobe Bryant,Chris Paul|Carmelo Anthony,Blake Griffin,Marc Gasol,Tony Parker,Russell Westbrook|David Lee,Paul George,Dwight Howard,Dwyane Wade,James Harden|Marc Gasol|LeBron James
+13|Kevin Durant,LeBron James,Joakim Noah,James Harden,Chris Paul|Blake Griffin,Kevin Love,Dwight Howard,Stephen Curry,Tony Parker|Paul George,LaMarcus Aldridge,Al Jefferson,Goran Dragić,Damian Lillard|Joakim Noah|Kawhi Leonard
+14|LeBron James,Anthony Davis,Marc Gasol,James Harden,Stephen Curry|LaMarcus Aldridge,Pau Gasol,DeMarcus Cousins,Russell Westbrook,Chris Paul|Blake Griffin,Tim Duncan,DeAndre Jordan,Klay Thompson,Kyrie Irving|Kawhi Leonard|Andre Iguodala
+15|Kawhi Leonard,LeBron James,DeAndre Jordan,Stephen Curry,Russell Westbrook|Kevin Durant,Draymond Green,DeMarcus Cousins,Damian Lillard,Chris Paul|Paul George,LaMarcus Aldridge,Andre Drummond,Klay Thompson,Kyle Lowry|Kawhi Leonard|LeBron James
+16|Kawhi Leonard,LeBron James,Anthony Davis,James Harden,Russell Westbrook|Kevin Durant,Giannis Antetokounmpo,Rudy Gobert,Stephen Curry,Isaiah Thomas|Jimmy Butler,Draymond Green,DeAndre Jordan,John Wall,DeMar DeRozan|Draymond Green|Kevin Durant
+17|Kevin Durant,LeBron James,Anthony Davis,James Harden,Damian Lillard|LaMarcus Aldridge,Giannis Antetokounmpo,Joel Embiid,DeMar DeRozan,Russell Westbrook|Jimmy Butler,Paul George,Karl-Anthony Towns,Victor Oladipo,Stephen Curry|Rudy Gobert|Kevin Durant
+18|Giannis Antetokounmpo,Paul George,Nikola Jokić,James Harden,Stephen Curry|Kevin Durant,Kawhi Leonard,Joel Embiid,Damian Lillard,Kyrie Irving|Blake Griffin,LeBron James,Rudy Gobert,Russell Westbrook,Kemba Walker|Rudy Gobert|Kawhi Leonard
+19|LeBron James,Giannis Antetokounmpo,Anthony Davis,James Harden,Luka Dončić|Kawhi Leonard,Pascal Siakam,Nikola Jokić,Damian Lillard,Chris Paul|Jimmy Butler,Jayson Tatum,Rudy Gobert,Ben Simmons,Russell Westbrook|Giannis Antetokounmpo|LeBron James
+20|Giannis Antetokounmpo,Kawhi Leonard,Nikola Jokić,Stephen Curry,Luka Dončić|LeBron James,Julius Randle,Joel Embiid,Damian Lillard,Chris Paul|Jimmy Butler,Paul George,Rudy Gobert,Bradley Beal,Kyrie Irving|Rudy Gobert|Giannis Antetokounmpo
+21|Giannis Antetokounmpo,Jayson Tatum,Nikola Jokić,Devin Booker,Luka Dončić|DeMar DeRozan,Kevin Durant,Joel Embiid,Stephen Curry,Ja Morant|LeBron James,Pascal Siakam,Karl-Anthony Towns,Chris Paul,Trae Young|Marcus Smart|Stephen Curry
+22|Giannis Antetokounmpo,Jayson Tatum,Joel Embiid,Luka Dončić,Shai Gilgeous-Alexander|Jimmy Butler,Jaylen Brown,Nikola Jokić,Stephen Curry,Donovan Mitchell|LeBron James,Julius Randle,Domantas Sabonis,De'Aaron Fox,Damian Lillard|Jaren Jackson Jr.|Nikola Jokić
+23|Shai Gilgeous-Alexander,Nikola Jokić,Luka Dončić,Giannis Antetokounmpo,Jayson Tatum|Jalen Brunson,Anthony Edwards,Kevin Durant,Kawhi Leonard,Anthony Davis|LeBron James,Stephen Curry,Domantas Sabonis,Tyrese Haliburton,Devin Booker|Rudy Gobert|Jaylen Brown
+24|Giannis Antetokounmpo,Shai Gilgeous-Alexander,Nikola Jokić,Jayson Tatum,Donovan Mitchell|Anthony Edwards,LeBron James,Stephen Curry,Evan Mobley,Jalen Brunson|Cade Cunningham,Karl-Anthony Towns,Tyrese Haliburton,Jalen Williams,James Harden|Evan Mobley|Shai Gilgeous-Alexander`;
+// real role players the legend list doesn't have (same format as the current-NBA rosters): name,pos,height,age,rating,archetype
+const WX={
+'GSW2015':'Harrison Barnes,SF,80,23,82,w;Andrew Bogut,C,84,31,83,r;Shaun Livingston,PG,79,30,79,p;Festus Ezeli,C,83,26,78,r',
+'ATL1995':'Mookie Blaylock,PG,73,29,82,d;Steve Smith,SG,80,27,83,g;Christian Laettner,PF,83,27,81,b;Grant Long,PF,81,30,77,h;Stacey Augmon,SF,80,28,77,d',
+'BKN1995':`Armon Gilliam,PF,81,32,79,o;P.J. Brown,PF,83,27,77,h;Jayson Williams,PF,82,28,77,h;Ed O'Bannon,SF,80,24,75,w`,
+'BOS1995':'Dino Radja,PF,83,29,82,o;Dana Barros,PG,71,29,82,s;Dee Brown,SG,73,28,77,w;Rick Fox,SF,79,27,76,w;Eric Williams,SF,80,24,75,w',
+'CHA1995':'Kendall Gill,SG,77,28,79,g;Matt Geiger,C,84,27,75,o;Scott Burrell,SF,79,25,74,w',
+'CHI1995':'Luc Longley,C,86,27,78,r;Ron Harper,SG,78,32,79,d;Bill Wennington,C,84,33,72,o',
+'CLE1995':'Terrell Brandon,PG,71,26,85,p;Bobby Phills,SG,77,27,80,w;Tyrone Hill,PF,81,28,79,h;Chris Mills,SF,78,26,77,f',
+'DAL1995':'Jim Jackson,SG,78,26,82,g;Jamal Mashburn,SF,80,24,82,f;Popeye Jones,PF,80,26,77,h;George McCloud,SG,78,29,77,s',
+'DEN1995':'Dale Ellis,SG,79,36,78,s;LaPhonso Ellis,PF,81,26,79,f;Antonio McDyess,PF,81,22,77,f;Bryant Stith,SG,77,26,77,g',
+'DET1995':'Lindsey Hunter,PG,74,26,78,p;Terry Mills,PF,82,29,79,s',
+'GSW1995':'Latrell Sprewell,SG,77,26,85,g;Joe Smith,PF,82,21,81,f;Donyell Marshall,PF,81,23,76,f',
+'HOU1995':'Mario Elie,SG,77,33,78,s;Kenny Smith,PG,75,31,78,s;Chucky Brown,PF,80,28,73,h',
+'IND1995':'Dale Davis,PF,83,27,80,h;Derrick McKey,SF,82,30,79,w;Antonio Davis,PF,81,28,77,h;Travis Best,PG,71,24,74,p',
+'LAC1995':'Loy Vaught,PF,81,29,82,h;Rodney Rogers,PF,79,25,79,f;Lamond Murray,SF,79,23,77,w;Brent Barry,SG,78,25,76,w',
+'LAL1995':'Nick Van Exel,PG,73,25,84,g;Eddie Jones,SG,78,25,82,w;Elden Campbell,C,83,28,80,o;Anthony Peeler,SG,76,27,77,s',
+'MEM1995':'Greg Anthony,PG,74,29,76,p;Bryant Reeves,C,84,23,77,o;Lawrence Moten,SG,77,24,72,g',
+'MIA1995':'Billy Owens,SF,81,27,80,f;Sasha Danilovic,SG,78,26,77,s;Kurt Thomas,PF,81,24,74,h',
+'MIL1995':'Vin Baker,PF,83,25,84,f;Todd Day,SG,78,26,79,s;Lee Mayberry,PG,73,26,76,s',
+'MIN1995':'Tom Gugliotta,PF,82,27,84,f;Isaiah Rider,SG,77,25,82,g;Doug West,SG,78,29,75,w',
+'NYK1995':'Derek Harper,PG,76,35,80,p;Anthony Mason,PF,79,30,82,b;Hubert Davis,SG,77,26,77,s',
+'OKC1995':'Hersey Hawkins,SG,75,31,80,s;Nate McMillan,PG,77,32,76,d;Sam Perkins,PF,81,35,79,s;Ervin Johnson,C,83,29,74,r',
+'ORL1995':'Dennis Scott,SG,80,28,79,s;Brian Shaw,SG,78,30,76,p',
+'PHI1995':'Jerry Stackhouse,SG,78,22,80,g;Clarence Weatherspoon,PF,79,26,82,h;Derrick Coleman,PF,82,29,85,f',
+'PHX1995':'Danny Manning,PF,82,30,82,f;Wesley Person,SG,78,25,78,s;A.C. Green,PF,81,33,77,h',
+'POR1995':'Clifford Robinson,PF,82,30,83,f;Rod Strickland,PG,75,30,84,p;Aaron McKie,SG,77,24,77,d;Chris Dudley,C,83,31,72,r',
+'SAC1995':'Brian Grant,PF,81,24,80,h;Olden Polynice,C,83,32,77,r;Tyus Edney,PG,70,23,78,p;Lionel Simmons,SF,79,28,75,f',
+'SAS1995':'Avery Johnson,PG,70,31,79,p;Vinny Del Negro,SG,76,30,77,s;Will Perdue,C,84,31,73,r',
+'TOR1995':'Oliver Miller,C,81,26,77,o;Tracy Murray,SF,80,25,78,s;Willie Anderson,SG,79,31,77,w;Zan Tabak,C,84,26,74,r',
+'UTA1995':'Antoine Carr,C,81,35,78,o;Chris Morris,SF,80,30,77,w;Howard Eisley,PG,74,24,76,p;Greg Foster,C,83,28,74,r',
+'WAS1995':'Juwan Howard,PF,81,23,85,f;Gheorghe Muresan,C,91,25,78,o;Calbert Cheaney,SF,78,25,77,s',
+'ATL1996':'Mookie Blaylock,PG,73,30,82,d;Steve Smith,SG,80,28,83,g;Christian Laettner,PF,83,28,81,b;Alan Henderson,PF,81,25,74,h',
+'BKN1996':`Jayson Williams,PF,82,29,77,h;Kerry Kittles,SG,78,23,78,w;Kendall Gill,SG,77,29,80,g;Armon Gilliam,PF,81,33,78,o;Ed O'Bannon,SF,80,25,76,w`,
+'BOS1996':'Dino Radja,PF,83,30,83,o;Dana Barros,PG,71,30,82,s;Rick Fox,SF,79,28,77,w;Eric Williams,SF,80,25,77,w;David Wesley,SG,72,27,77,g',
+'CHA1996':'Anthony Mason,PF,79,31,82,b;Matt Geiger,C,84,28,76,o;Scott Burrell,SF,79,26,74,w',
+'CHI1996':'Luc Longley,C,86,28,78,r;Ron Harper,SG,78,33,79,d',
+'CLE1996':'Terrell Brandon,PG,71,27,85,p;Bobby Phills,SG,77,28,80,w;Chris Mills,SF,78,27,78,f;Danny Ferry,PF,82,31,75,b;Vitaly Potapenko,C,82,22,73,o',
+'DAL1996':'Jim Jackson,SG,78,27,83,g;Jamal Mashburn,SF,80,25,83,f;Samaki Walker,PF,81,21,74,h;Erick Strickland,SG,75,24,75,g',
+'DEN1996':'Antonio McDyess,PF,81,23,82,f;LaPhonso Ellis,PF,81,27,79,f;Dale Ellis,SG,79,37,76,s;Bryant Stith,SG,77,27,76,g',
+'DET1996':'Lindsey Hunter,PG,74,27,78,p;Grant Long,PF,81,31,76,h;Theo Ratliff,C,82,24,74,r',
+'GSW1996':'Latrell Sprewell,SG,77,27,86,g;Joe Smith,PF,82,22,82,f;Donyell Marshall,PF,81,24,78,f',
+'HOU1996':'Mario Elie,SG,77,34,78,s;Matt Maloney,PG,75,26,76,s;Brent Price,PG,73,29,75,s;Eddie Johnson,SF,79,38,76,s',
+'IND1996':'Dale Davis,PF,83,28,80,h;Derrick McKey,SF,82,31,78,w;Antonio Davis,PF,81,29,78,h;Jalen Rose,SF,80,24,78,g;Travis Best,PG,71,25,77,p',
+'LAC1996':'Brent Barry,SG,78,26,79,w;Loy Vaught,PF,81,30,81,h;Lamond Murray,SF,79,24,78,w;Rodney Rogers,PF,79,26,79,f',
+'LAL1996':'Nick Van Exel,PG,73,26,85,g;Eddie Jones,SG,78,26,84,w;Elden Campbell,C,83,29,80,o',
+'MEM1996':'Greg Anthony,PG,74,30,77,p;Bryant Reeves,C,84,24,79,o;Anthony Peeler,SG,76,28,78,s',
+'MIA1996':'Dan Majerle,SG,78,32,78,s;P.J. Brown,PF,83,28,79,h;Voshon Lenard,SG,76,24,76,s',
+'MIL1996':'Vin Baker,PF,83,26,84,f;Lee Mayberry,PG,73,27,75,s',
+'MIN1996':'Tom Gugliotta,PF,82,28,85,f;Doug West,SG,78,30,74,w;Sam Mitchell,SF,79,34,74,h',
+'NYK1996':'Charlie Ward,PG,74,27,76,d;Buck Williams,PF,80,37,74,h',
+'OKC1996':'Hersey Hawkins,SG,75,32,80,s;Nate McMillan,PG,77,33,75,d;Sam Perkins,PF,81,36,78,s',
+'ORL1996':'Dennis Scott,SG,80,29,79,s;Brian Shaw,SG,78,31,76,p',
+'PHI1996':'Jerry Stackhouse,SG,78,23,82,g;Clarence Weatherspoon,PF,79,27,80,h;Derrick Coleman,PF,82,30,84,f',
+'PHX1996':'Danny Manning,PF,82,31,80,f;Wesley Person,SG,78,26,79,s',
+'POR1996':'Clifford Robinson,PF,82,31,83,f;Kenny Anderson,PG,73,27,82,p;Isaiah Rider,SG,77,26,81,g;Chris Dudley,C,83,32,71,r',
+'SAC1996':'Olden Polynice,C,83,33,77,r;Tyus Edney,PG,70,24,78,p;Lionel Simmons,SF,79,29,75,f;Corliss Williamson,SF,79,24,79,f',
+'SAS1996':'Avery Johnson,PG,70,32,78,p;Vinny Del Negro,SG,76,31,77,s;Will Perdue,C,84,32,73,r',
+'TOR1996':'Marcus Camby,C,83,23,80,r;Walt Williams,SF,80,27,80,g;Oliver Miller,C,81,27,76,o;Doug Christie,SG,78,27,79,d',
+'UTA1996':'Antoine Carr,C,81,36,77,o;Howard Eisley,PG,74,25,76,p;Adam Keefe,PF,81,27,75,h;Shandon Anderson,SG,78,24,75,w',
+'WAS1996':'Juwan Howard,PF,81,24,85,f;Rod Strickland,PG,75,31,84,p;Gheorghe Muresan,C,91,26,78,o;Calbert Cheaney,SF,78,26,77,s',
+'ATL1997':'Mookie Blaylock,PG,73,31,81,d;Steve Smith,SG,80,29,82,g;Christian Laettner,PF,83,29,80,b;Alan Henderson,PF,81,26,74,h',
+'BKN1997':'Kerry Kittles,SG,78,24,79,w;Keith Van Horn,PF,82,23,82,f;Kendall Gill,SG,77,30,79,g;Jayson Williams,PF,82,30,78,h',
+'BOS1997':'Antoine Walker,PF,81,22,83,f;Ron Mercer,SG,79,22,77,g;Dana Barros,PG,71,31,80,s;David Wesley,SG,72,28,76,g',
+'CHA1997':'Anthony Mason,PF,79,32,81,b;Bobby Phills,SG,77,29,80,w',
+'CHI1997':'Luc Longley,C,86,29,77,r;Ron Harper,SG,78,34,77,d;Scott Burrell,SF,79,27,74,w;Randy Brown,PG,74,30,74,d',
+'CLE1997':'Wesley Person,SG,78,27,79,s;Chris Mills,SF,78,28,77,f;Brevin Knight,PG,70,23,78,p;Bob Sura,SG,77,25,74,p',
+'DAL1997':'Erick Strickland,SG,75,25,76,g;Samaki Walker,PF,81,22,74,h;Shawn Bradley,C,90,26,76,r',
+'DEN1997':'Antonio McDyess,PF,81,24,83,f;LaPhonso Ellis,PF,81,28,77,f;Bryant Stith,SG,77,28,76,g',
+'DET1997':'Lindsey Hunter,PG,74,28,78,p;Jerry Stackhouse,SG,78,24,83,g;Grant Long,PF,81,32,74,h',
+'GSW1997':'Latrell Sprewell,SG,77,28,83,g;Joe Smith,PF,82,23,82,f;Donyell Marshall,PF,81,25,78,f;Erick Dampier,C,83,23,74,r',
+'HOU1997':'Mario Elie,SG,77,35,77,s;Matt Maloney,PG,75,27,75,s;Othella Harrington,PF,81,24,75,o',
+'IND1997':'Mark Jackson,PG,75,33,82,p;Dale Davis,PF,83,29,80,h;Jalen Rose,SF,80,25,79,g;Antonio Davis,PF,81,30,78,h',
+'LAC1997':'Lamond Murray,SF,79,25,79,w;Rodney Rogers,PF,79,27,79,f;Brent Barry,SG,78,27,78,w;Maurice Taylor,PF,81,22,77,f',
+'LAL1997':'Nick Van Exel,PG,73,27,84,g;Eddie Jones,SG,78,27,84,w;Elden Campbell,C,83,30,79,o;Rick Fox,SF,79,29,77,w',
+'MEM1997':'Bryant Reeves,C,84,25,78,o;Anthony Peeler,SG,76,29,77,s;Antonio Daniels,PG,76,23,75,p',
+'MIA1997':'Jamal Mashburn,SF,80,26,85,f;P.J. Brown,PF,83,29,79,h;Dan Majerle,SG,78,33,77,s;Voshon Lenard,SG,76,25,76,s',
+'MIL1997':'Terrell Brandon,PG,71,28,85,p;Ervin Johnson,C,83,31,74,r;Lee Mayberry,PG,73,28,74,s',
+'MIN1997':'Tom Gugliotta,PF,82,29,84,f;Doug West,SG,78,31,73,w;Sam Mitchell,SF,79,35,74,h',
+'NYK1997':'Charlie Ward,PG,74,28,76,d;Chris Childs,PG,75,31,77,p;Buck Williams,PF,80,38,73,h',
+'OKC1997':'Vin Baker,PF,83,27,84,f;Hersey Hawkins,SG,75,33,79,s;Nate McMillan,PG,77,34,74,d;Sam Perkins,PF,81,37,77,s',
+'ORL1997':'Darrell Armstrong,PG,73,30,77,d;Bo Outlaw,PF,80,27,74,h',
+'PHI1997':'Tyrone Hill,PF,81,30,80,h;Clarence Weatherspoon,PF,79,28,79,h;Eric Snow,PG,75,25,77,d;Aaron McKie,SG,77,26,76,d',
+'PHX1997':'Danny Manning,PF,82,32,80,f;Clifford Robinson,PF,82,32,82,f',
+'POR1997':'Kenny Anderson,PG,73,28,82,p;Isaiah Rider,SG,77,27,82,g;Brian Grant,PF,81,26,82,h;Stacey Augmon,SF,80,30,76,d',
+'SAC1997':'Corliss Williamson,SF,79,25,79,f;Tyus Edney,PG,70,25,78,p;Olden Polynice,C,83,34,76,r;Lawrence Funderburke,PF,81,28,74,f',
+'SAS1997':'Avery Johnson,PG,70,33,78,p;Vinny Del Negro,SG,76,32,76,s;Will Perdue,C,84,33,72,r',
+'TOR1997':'Marcus Camby,C,83,24,82,r;Doug Christie,SG,78,28,79,d;Walt Williams,SF,80,28,79,g',
+'UTA1997':'Bryon Russell,SF,79,28,79,w;Antoine Carr,C,81,37,76,o;Greg Ostertag,C,86,25,75,r;Howard Eisley,PG,74,26,75,p',
+'WAS1997':'Juwan Howard,PF,81,25,85,f;Rod Strickland,PG,75,32,83,p;Tracy Murray,SF,80,27,77,s;Calbert Cheaney,SF,78,27,76,s'
+};
 const WSLOT={PG:74,SG:77,SF:79,PF:81,C:83};
 const WFILL={PG:['p','s','g'],SG:['s','w','g'],SF:['w','f','x'],PF:['f','b','o'],C:['r','o','h']};
 const WMPG=[35,34,33,31,29,26,22,18,14,10,8,6,5];
 const wYr=v=>(v=+v)<50?2000+v:1900+v;
+// badges on a card: MVP, Finals MVP, DPOY, Scoring champ, then his All-NBA team (an MVP is always first team, so that one is skipped); three at most
+const wAwC={};
+function wAw(y){if(!wAwC[1990]){WAWD.trim().split('\n').forEach(l=>{const f=l.split('|'),m={};f.slice(1,4).forEach((s,i)=>s.split(',').forEach(n=>{m[n]=['All-NBA 1st','All-NBA 2nd','All-NBA 3rd'][i]}));wAwC[wYr(f[0])]={m,dp:f[4],fm:f[5]}})}return wAwC[y]}
+function wTags(p,y){const t=[],a=wAw(y),k=y-1900;if(WMVP[k]===p.n)t.push('MVP');if(a&&a.fm===p.n)t.push('Finals MVP');if(a&&a.dp===p.n)t.push('DPOY');if(WSCR[k]===p.n)t.push('Scoring champ');if(a&&a.m[p.n]&&t[0]!=='MVP')t.push(a.m[p.n]);return t.slice(0,3)}
 const wSeas=y=>`${y}-${String((y+1)%100).padStart(2,'0')}`;
 const wNick=(tm,y)=>tm==='OKC'&&y<2008?'SuperSonics':tm==='WAS'&&y<1997?'Bullets':tm==='CHA'&&y>=2004&&y<2014?'Bobcats':tm==='NOP'&&y<2013?'Hornets':(FS[tm]||tm);
 const wTeamName=(tm,y)=>`${wSeas(y)} ${wNick(tm,y)}`;
@@ -2409,13 +2538,14 @@ function wFiller(tm,y,i,rng){const pos=POS[Math.floor(rng()*5)];const a=rpickSee
 const rpickSeed=(a,rng)=>a[Math.floor(rng()*a.length)];
 // every player on a team in a season, with that season's ratings and what his contract would be
 function wRoster(tm,y){const k=tm+y;if(WC[k])return WC[k];let L=[];
- if(y>=W_Y1){L=wNowTeams()[tm].map(x=>({...x}));const rng=wRng(wHash(k));for(let i=0;i<2;i++)L.push(wFiller(tm,y,i,rng))}
+ const fill=(i,rng)=>{let f,n=0;do{f=wFiller(tm,y,i,rng)}while(L.some(p=>p.n===f.n)&&++n<20);L.push(f)};
+ if(y>=W_Y1){L=wNowTeams()[tm].map(x=>({...x}));const rng=wRng(wHash(k));for(let i=0;i<2;i++)fill(i,rng)}
  else{wLegends().forEach(G=>{if(!G.st.some(s=>s[0]===tm&&y>=s[1]&&y<=s[2]))return;const [pos,h]=LHT[G.j];const age=y+1-G.b,ap=G.pr+1-G.b;const r=wAgeR(NBA[G.j].r,age,ap);const rp=y>G.deb?wAgeR(NBA[G.j].r,age-1,ap):r;
    L.push({n:NBA[G.j].n,pos,h,age,y,tm,r,o:ovrAt(r,pos),rep:ovrAt(rp,pos),rk:y-G.deb<4,leg:G.j})});
   if(WX[k])L=L.concat(wParseRows(WX[k],tm,y,1));
-  const rng=wRng(wHash(k));const need=Math.max(2,8-L.length);for(let i=0;i<need;i++)L.push(wFiller(tm,y,i,rng))}
+  const rng=wRng(wHash(k));const need=Math.max(2,8-L.length);for(let i=0;i<need;i++)fill(i,rng)}
  L.sort((a,b)=>b.o-a.o);
- L.forEach((p,i)=>{p.id=k+'|'+i;p.mpg=WMPG[Math.min(i,WMPG.length-1)];p.price=wPrice(p.o,p.rep,p.age,p.rk);p.tags=[];if(p.leg>=0){if(WMVP[y]===p.n)p.tags.push('MVP');if(WSCR[y]===p.n)p.tags.push('Scoring champ')}p.line=wLine(p)});
+ L.forEach((p,i)=>{p.id=k+'|'+i;p.mpg=WMPG[Math.min(i,WMPG.length-1)];p.price=wPrice(p.o,p.rep,p.age,p.rk);p.tags=p.fill?[]:wTags(p,y);p.line=wLine(p)});
  WC[k]=L;return L}
 // short stat line for a card, estimated from his ratings and minutes (fitted to the sim's own box scores)
 function wLine(p){const r=p.r,m=p.mpg/34,x=offS(r)-70,hh=p.h-78;let pts=7.97+.788*x+.0157*x*x-.0352*(r[2]-70)-.0049*(r[3]-70)-.0032*(r[4]-70);if(pts>22)pts=22+(pts-22)*.45;
@@ -2426,8 +2556,10 @@ function wLine(p){const r=p.r,m=p.mpg/34,x=offS(r)-70,hh=p.h-78;let pts=7.97+.78
 function wFit(p,slot){const r=p.r.slice();const d=p.h-WSLOT[slot];const st=posD(p.pos,slot);if(d<-2){const s=Math.min(14,(-d-2)*1.4);[0,6,7].forEach(i=>r[i]-=s)}else if(d>2){const s=Math.min(12,(d-2)*1.2);[3,4,5].forEach(i=>r[i]-=s)}
  if(st)for(let i=0;i<10;i++)r[i]-=.8*st;return r.map(v=>clamp(Math.round(v),25,99))}
 const wFitO=(p,slot)=>ovrAt(wFit(p,slot),slot);
+// franchises that did not exist yet: Toronto and Vancouver before 1995, New Orleans before 2002, Charlotte's gap of 2002 and 2003
+const wExists=(tm,y)=>!((tm==='TOR'||tm==='MEM')&&y<1995||tm==='NOP'&&y<2002||tm==='CHA'&&y>=2002&&y<=2003);
 // how many team-seasons each team had legends, so the wheel favors the loaded ones
-function wWeights(){if(wWeights.c)return wWeights.c;const c={};wLegends().forEach(G=>G.st.forEach(([tm,a,b])=>{for(let y=Math.max(a,1990);y<=Math.min(b,2024);y++)c[tm+y]=(c[tm+y]||0)+1}));const out=[];NBA30.forEach(d=>{for(let y=1990;y<=W_Y1;y++)out.push([d[2],y,y===W_Y1?7:1+Math.min(6,c[d[2]+y]||0)])});return wWeights.c=out}
+function wWeights(){if(wWeights.c)return wWeights.c;const c={};wLegends().forEach(G=>G.st.forEach(([tm,a,b])=>{for(let y=Math.max(a,1990);y<=Math.min(b,2024);y++)c[tm+y]=(c[tm+y]||0)+1}));const out=[];NBA30.forEach(d=>{for(let y=1990;y<=W_Y1;y++)if(wExists(d[2],y))out.push([d[2],y,y===W_Y1?7:1+Math.min(6,c[d[2]+y]||0)])});return wWeights.c=out}
 function wPickTS(seen,rng){const W=wWeights().filter(x=>!seen.includes(x[0]+x[1]));let t=W.reduce((s,x)=>s+x[2],0),u=(rng||Math.random)()*t;for(const x of W){u-=x[2];if(u<=0)return[x[0],x[1]]}return[W[0][0],W[0][1]]}
 // ---- the game ----
 const W_BENCH=()=>[['PG','p'],['SG','w'],['PF','f'],['C','r']].map(([pos,a])=>({pos,r:fitR(ARCH[a],pos,76)}));
@@ -2618,7 +2750,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-tip]');if
 addEventListener('scroll',()=>{tipEl.hidden=true},true);
 document.addEventListener('change',e=>{if(e.target.id==='ttm'&&ui.tr){ui.tr={tid:+e.target.value,g:ui.tr.g,r:[],gp:ui.tr.gp,rp:[],m:'make',sp:ui.tr.sp};render();return}const cmk=e.target.dataset&&e.target.dataset.cm;if(cmk&&S){const fid=e.target.id;ACT.comSet(cmk+':'+e.target.value);const el=$(fid);if(el)el.focus();return}if(e.target.id==='sh'||e.target.id==='sw')save();const fc=e.target.dataset&&e.target.dataset.fc;if(fc){const p=P(+fc);if(p){p.fc=e.target.value;toast(`${p.n}: ${FOC[p.fc].n}`);go()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal){ui.modal=null;render()}});
-window.__G={CHAL,chRot,chEval,chDoneLoad,newLeagueCh,w73:{wRoster,wSim,wSeason,wWarriors,wPickTS,wFit,wFitO,wLegends,wBestPick,wBestSquad,wSwaps,wFitNotes,wShareText,W_BANK,W_RESPIN,wGame,wFive,wToday},FTX,mkP:n=>mkProspects(n),boardVal:(p,t)=>boardVal(p,t),simX:{ctx,ctxFrom,aiPick,simCore,lgOf,genR,mins9,BASE10,zz:()=>z(),setLA:v=>{LA=v}},tagsX:p=>careerTags(p),agingOf,develop,tPowX:t=>tPow(t),cpuBuildX:o=>cpuBuild(o),SIM,CHX,tOvr,dcMinutes,genR,posFromFrame,autoFrame,get S(){return S},ACT,render,project,buildFinal,newBuild,NBA,ROST,rc,ovrAt,catsR,K0,vScore,badgesOf,pickBadges,BADGES,cpuTrades,hofScore};
+window.__G={CHAL,chRot,chEval,chDoneLoad,newLeagueCh,w73:{wRoster,wSim,wSeason,wWarriors,wPickTS,wWeights,wFit,wFitO,wLegends,wBestPick,wBestSquad,wSwaps,wFitNotes,wShareText,W_BANK,W_RESPIN,wGame,wFive,wToday},FTX,mkP:n=>mkProspects(n),boardVal:(p,t)=>boardVal(p,t),simX:{ctx,ctxFrom,aiPick,simCore,lgOf,genR,mins9,BASE10,zz:()=>z(),setLA:v=>{LA=v}},tagsX:p=>careerTags(p),agingOf,develop,tPowX:t=>tPow(t),cpuBuildX:o=>cpuBuild(o),SIM,CHX,tOvr,dcMinutes,genR,posFromFrame,autoFrame,get S(){return S},ACT,render,project,buildFinal,newBuild,NBA,ROST,rc,ovrAt,catsR,K0,vScore,badgesOf,pickBadges,BADGES,cpuTrades,hofScore};
 (async()=>{let raw=null;try{raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(await ungz(raw));if(p&&p.teams&&p.v>=3)S=p}}catch(e){S=null;if(raw){try{localStorage.setItem(KEY+'-unreadable',raw)}catch(e2){}}}
 try{if(S&&(S.v||3)<SV)await backup('Before update');migrate();if(S&&S.teams&&S.teams[S.user]){dedupeDC(S.teams[S.user]);fixSM(S.teams[S.user])}}catch(e){console.error(e)}
 render();initCloud();aiInit()})();
