@@ -27,9 +27,15 @@ It runs three ways: as a Claude artifact, as an offline app on GitHub Pages, and
 - The sim reuses `ctxFrom` + `simCore` directly with plain player objects (`wGame`), with `LA` set to `W_LA` and `COMOFF` on, restored afterwards. Difficulty is tuned with `W_P.gb` (the Warriors' chemistry bonus), the price curve `W_P`, and the opponent strengths in `wOpps`.
 - After touching any of that, run `python3 tests/wheel.py`: it checks the data, clicks through a full run, and checks that typical builds win about 25-45% against the Warriors and the best squad from the spins about 40-60%.
 
+## Rebuild challenges
+- One block starting at `// ---------- rebuild challenges` (just before the trades section). `CHAL` defines the four presets (title5, notrade, youth, cellar: goal text, deadline in seasons, and how many of the worst teams you may start with). A league carries one in `S.ch = {id, st:'on'|'won'|'lost', tm, end, log}`; it only works in Current NBA and All-time franchises leagues.
+- `newLeagueCh` starts the league (weak-start presets re-roll until your team is among the worst by `tPow`). `chEval(y, champ)` runs once a season from `finishSeason` and sets won/lost. `chCard` is the Home/recap card, `chMenuCard` the Menu one. The No trades rule is one line in `tradeWhy`.
+- Won challenges are also kept in localStorage key `bag-chal-v1`, apart from league saves.
+- After touching it, run `python3 tests/challenges.py` (starts each preset, checks the team, the rules, the win/lose result and the old-save upgrade).
+
 ## Rules
 - Keep it a single self-contained `index.html`. Old saves must keep loading: add fields with defaults and bump `SV` + `migrate()` when the shape changes.
-- After engine changes run `python3 tests/audit.py 2` (all lines should read OK) and `python3 tests/smoke.py 2` (no errors). After 73-9 changes run `python3 tests/wheel.py`.
+- After challenge changes run `python3 tests/challenges.py`. After engine changes run `python3 tests/audit.py 2` (all lines should read OK) and `python3 tests/smoke.py 2` (no errors). After 73-9 changes run `python3 tests/wheel.py`.
 - `sw.js` serves the cache first and refreshes it in the background, so edits to existing files need nothing else. Bump `CACHE` in `sw.js` only if you add or rename files, and add new files to `CORE`.
 - Add a dated one-line entry at the top of `WHATS` (the Menu's What's new card) for every change the owner would notice.
 - Write player-facing text in plain, friendly sentences. Real-player ratings are rough estimates for fun.

@@ -20,7 +20,7 @@
     },
     {
       "id": "rebuild-challenges",
-      "status": "todo",
+      "status": "done",
       "title": "Kenny-style rebuild challenges with preset goals",
       "details": "When starting a league (best with Current NBA or All-time franchises), offer preset challenges: Title in 5 seasons (start as one of the 5 worst teams), No trades (draft and free agency only, trades disabled), Youth movement (win 50 games with only players 25 or younger in the rotation), Cellar to playoffs (make the playoffs next season with a bottom-3 team). Show a challenge card on Home with the goal, deadline and progress each season, and a clear success or failure result in the season recap. Keep a list of completed challenges.",
       "done_when": "Each preset can be picked at league start, its rules apply, progress shows on Home, and success or failure is recorded."
