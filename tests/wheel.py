@@ -22,6 +22,26 @@ DATA = """()=>{const W=__G.w73;const out={bad:[],n:0,minc:99,noMin:0,rk:0,tot:0,
  out.gswW=[1,2,3,4].map(k=>W.wSeason(g.map(x=>({...x})),k*91));
  return out}""" % json.dumps(TEAMS)
 
+# Best-squad search must match brute force; fit notes and share text must say the right things.
+EXTRAS = """()=>{const W=__G.w73,POS=['PG','SG','SF','PF','C'];const out={trials:0,bad:[],ms:0};
+ const perms=[];(function pm(a,k){if(k===a.length){perms.push(a.slice());return}for(let i=k;i<a.length;i++){[a[k],a[i]]=[a[i],a[k]];pm(a,k+1);[a[k],a[i]]=[a[i],a[k]]}})([0,1,2,3,4],0);
+ for(let t=0;t<15;t++){const seen=[],pools=[];for(let k=0;k<5;k++){const ts=W.wPickTS(seen);seen.push(ts[0]+ts[1]);pools.push(W.wRoster(ts[0],ts[1]).slice(0,5))}
+  const budget=[100,90,80,60,45][t%5];const t0=performance.now();const sol=W.wBestPick(pools,budget);out.ms+=performance.now()-t0;out.trials++;
+  const F=pools.map(L=>L.map(p=>POS.map(q=>W.wFitO(p,q))));let best=-1;
+  const rec=(k,pk,cost)=>{if(cost>budget+1e-9)return;if(k===5){if(new Set(pk.map((j,i)=>pools[i][j].n)).size<5)return;for(const pr of perms){let s=0;for(let i=0;i<5;i++)s+=F[i][pk[i]][pr[i]];if(s>best)best=s}return}
+   for(let j=0;j<pools[k].length;j++){pk.push(j);rec(k+1,pk,cost+pools[k][j].price);pk.pop()}};rec(0,[],0);
+  if(!sol){if(best>=0)out.bad.push('no squad found but one exists');continue}
+  const cost=sol.pick.reduce((s,o)=>s+o.p.price,0);
+  if(sol.sum!==best)out.bad.push('sum '+sol.sum+' vs brute force '+best);if(cost>budget+1e-9)out.bad.push('over budget');
+  if(new Set(sol.pick.map(o=>o.p.n)).size<5)out.bad.push('duplicate player');if(new Set(sol.pick.map(o=>o.s)).size<5)out.bad.push('slot used twice')}
+ // fit notes: a center at point guard is flagged, a normal lineup is not
+ const L=W.wRoster('LAL',2000),sh=L.find(p=>p.n==="Shaquille O'Neal");const mkR=(m)=>({slots:m,bank:0,respun:0});
+ const sl=p=>({id:p.id,n:p.n,pos:p.pos,h:p.h,age:p.age,y:p.y,tm:p.tm,r:p.r,o:p.o,price:p.price});
+ const five=POS.map(q=>L.find(p=>p.pos===q&&p.n!==sh.n)||L[0]);
+ const R1=mkR({PG:sl(sh),SG:sl(five[1]),SF:sl(five[2]),PF:sl(five[3]),C:sl(five[4])});const n1=W.wFitNotes(R1);
+ out.notes=n1;out.flag=n1.some(t=>/out of position at PG/.test(t)&&t.includes("O'Neal"));
+ return out}"""
+
 STRAT = """(o)=>{const G=__G,W=G.w73;const POS=['PG','SG','SF','PF','C'];
  const perms=[];(function pm(a,k){if(k===a.length){perms.push(a.slice());return}for(let i=k;i<a.length;i++){[a[k],a[i]]=[a[i],a[k]];pm(a,k+1);[a[k],a[i]]=[a[i],a[k]]}})([0,1,2,3,4],0);
  const fo=p=>p.fo||(p.fo=POS.map(s=>W.wFitO(p,s)));
@@ -71,6 +91,10 @@ with sync_playwright() as p:
     gm = sum(d['gswW']) / len(d['gswW'])
     check(68 <= gm <= 80, f"Warriors win about {gm:.0f} of 82 against generated opponents {d['gswW']}")
 
+    ex = pg.evaluate(EXTRAS)
+    check(not ex['bad'], f"best-squad search matches brute force over {ex['trials']} spins ({ex['ms'] / ex['trials']:.0f} ms each) {ex['bad'][:2]}")
+    check(ex['flag'] and len(ex['notes']) <= 5, f"fit notes flag a center at point guard {ex['notes'][:1]}")
+
     print('FLOW')
     pg.click('[data-act=w73open]'); pg.click('[data-act=w73start]')
     for i in range(5):
@@ -84,6 +108,13 @@ with sync_playwright() as p:
     pg.wait_for_selector('.verdict', timeout=30000)
     txt = pg.inner_text('main')
     check(re.search(r'\d+-\d+', txt) is not None and 'Win % vs the 2015-16 Warriors' in txt and 'New personal best' in txt, 'result screen shows record, win % and personal best')
+    check('Best squad you' in txt and 'Fit notes' in txt, 'result shows the best squad and fit notes')
+    pg.click('[data-act=w73share]'); pg.wait_for_timeout(300)
+    shown = pg.query_selector('#wsh') is not None or 'copied' in pg.inner_text('#toast')
+    share = pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('bag-7390-v1'));return __G.w73.wShareText(null,d.run)}")
+    lines = share.split('\n')
+    check(shown and lines[0].startswith('73-9: ') and 'vs the 2015-16 Warriors' in lines[0] and sum(l[:2] in ('PG', 'SG', 'SF', 'PF') or l.startswith('C ') for l in lines) == 5 and 'Spent $' in share,
+          'Copy result copies or shows the text with the record, win % and all five players')
     pg.reload(); pg.wait_for_timeout(300); pg.click('[data-act=w73open]'); pg.wait_for_timeout(200)
     check('Win % vs the 2015-16 Warriors' in pg.inner_text('main'), 'result survives a reload')
     pg.click('[data-act=w73start]'); pg.wait_for_selector('.wcard', timeout=8000)
