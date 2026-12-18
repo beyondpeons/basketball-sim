@@ -287,6 +287,67 @@ table.st td,table.st th{padding:6px 6px}
 .wln{font:600 15px "Barlow Condensed",sans-serif}.wpr{display:flex;gap:8px;align-items:baseline}
 .wslots{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 12px 12px}
 </style>
+<style>
+/* Visual polish (Dec 2026): depth, softer edges, clearer hierarchy. Same palette and layout; later rules here win over the ones above. */
+:root{--shc:light-dark(rgba(90,45,0,.34),rgba(0,0,0,.6));--hi:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.05));--lift:0 1px 0 var(--hi) inset,0 12px 26px -18px var(--shc),0 2px 6px -4px var(--shc)}
+body{background:radial-gradient(640px 360px at 50% 0,light-dark(#fcf2de,#2a1d11),transparent 72%) no-repeat,var(--bg);min-height:100vh}
+h2{letter-spacing:.015em}
+/* top bar */
+claude-header{background:linear-gradient(180deg,light-dark(#31231a,#fffaf0),var(--ink));box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 8px 20px -10px rgba(0,0,0,.55)}
+.hb{border-radius:12px;background:color-mix(in srgb,var(--bg) 9%,transparent);transition:background-color .15s,transform .12s}
+.hb:active{background:color-mix(in srgb,var(--bg) 22%,transparent);transform:scale(.97)}
+/* cards: soft lift and an accent tick on each card title */
+.card{border-radius:18px;padding:16px;border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--lift)}
+.card>h3:first-child::before,.card>.rhead>h3:first-child::before{content:"";display:inline-block;width:5px;height:.74em;margin-right:9px;border-radius:3px;background:var(--acc);vertical-align:-.02em}
+.kick{letter-spacing:.05em;font-weight:700}
+/* buttons */
+.btn{border-radius:12px;background:linear-gradient(180deg,#f56d1f,#e8580a 58%,#d64e06);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 8px 16px -8px rgba(232,88,10,.7);transition:transform .12s ease,box-shadow .15s ease,filter .15s ease}
+.btn:active{transform:translateY(1px) scale(.985);filter:brightness(.95);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 2px 6px -3px rgba(232,88,10,.6)}
+.btn.alt{background:linear-gradient(180deg,light-dark(#35271b,#fffaf0),var(--ink));box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 16px -10px var(--shc)}
+.btn.gh{background:var(--panel);border-color:color-mix(in srgb,var(--line),var(--ink) 16%);box-shadow:0 1px 0 var(--hi) inset,0 3px 8px -5px var(--shc)}
+.btn:disabled{box-shadow:none;filter:saturate(.4)}
+@media (hover:hover){.btn:not(:disabled):hover{filter:brightness(1.06)}.btn.gh:not(:disabled):hover{filter:none;border-color:var(--acc)}}
+.seg button,.pchip,.ib,.take,.opt,.tsel,.crow,.kpi,.dcell{transition:transform .12s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+.seg button:active,.pchip:active,.ib:active,.take:active,.opt:active,.tsel:active,.crow:active,button.kpi:active,.dcell:active{transform:scale(.97)}
+.seg button{box-shadow:0 1px 0 var(--hi) inset,0 3px 8px -6px var(--shc)}
+.seg button[aria-pressed=true]{box-shadow:0 8px 16px -10px var(--shc)}
+.pchip[aria-pressed=true]{box-shadow:0 8px 16px -8px rgba(232,88,10,.7)}
+/* tiles, rows and badges */
+.kpi,.chips5 div,.tot5 div,.ser,.crow,.wfeed li{box-shadow:0 1px 0 var(--hi) inset,0 6px 14px -10px var(--shc)}
+.kpi,.crow{border-radius:14px}
+.kpi b{letter-spacing:.01em}
+.dcell.on{box-shadow:0 1px 0 var(--hi) inset,0 6px 12px -8px var(--shc);border-color:color-mix(in srgb,var(--acc) 70%,var(--line))}
+.dpos{box-shadow:0 4px 8px -5px var(--shc)}
+.ovr{box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 3px 6px -3px var(--shc)}
+.ovr.t5,.ovr.t4{background:linear-gradient(150deg,#f8802f,#e8580a 55%,#cc4905)}
+.steps b.n{background:linear-gradient(150deg,#f8802f,#e8580a 60%,#cc4905);box-shadow:0 4px 8px -4px rgba(232,88,10,.7)}
+.tro,.chip,.leftchip,.tchip{box-shadow:0 1px 0 var(--hi) inset}
+.bar,.cap{box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.bar>i,.cap>i{border-radius:inherit}
+.list li{padding:9px 0}
+/* tables */
+th{font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+:where(table:not(.ql) tbody tr:nth-child(even)) td{background:color-mix(in srgb,var(--line) 15%,transparent)}
+@media (hover:hover){:where(table:not(.ql) tbody tr:hover) td{background:color-mix(in srgb,var(--acc) 9%,transparent)}}
+/* hero and scoreboards */
+.court{border-radius:20px;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.26),rgba(255,255,255,.04)),transparent 48%),repeating-linear-gradient(90deg,transparent 0 54px,rgba(70,35,0,.09) 54px 56px),var(--court);box-shadow:0 1px 0 light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06)) inset,0 18px 34px -22px var(--shc),0 2px 8px -4px var(--shc)}
+.hero h1{text-shadow:0 2px 0 light-dark(rgba(255,255,255,.45),transparent)}
+.ql{color:#1c140c;box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+.ql th{color:light-dark(#6b5641,#3d2a18)}
+.score.hi{text-shadow:0 2px 0 light-dark(rgba(255,255,255,.4),transparent)}
+.res{box-shadow:0 4px 8px -4px var(--shc);font-weight:700}
+/* bottom bar, sticky boxes, toasts, forms */
+.tabs{box-shadow:0 -12px 26px -18px var(--shc);border-top-color:color-mix(in srgb,var(--line) 65%,transparent)}
+.tabs button{position:relative;transition:color .15s,background-color .15s}
+.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:50%;width:30px;height:3px;margin-left:-15px;border-radius:0 0 4px 4px;background:var(--acc)}
+.tabs button:active{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.bud,.capbox{box-shadow:0 12px 22px -14px rgba(0,0,0,.55)}
+.toast{border-radius:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+input:not([type=range]),select,textarea{border-radius:12px;box-shadow:0 1px 0 var(--hi) inset,0 1px 3px -2px var(--shc);transition:border-color .15s,box-shadow .15s}
+input:not([type=range]):focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 26%,transparent)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal:not([hidden]){animation:rise .2s ease-out}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1961,7 +2022,7 @@ function vAudit(){const A=ui.aud;const run=A&&A.st==='run';
 function comCard(){const c=comV();return COMK.map(([k,l,w])=>{const v=+(c[k]||0);return `<div class="comr"><label for="cm-${k}">${l}: <b>${w[v+2]}</b></label><input type="range" id="cm-${k}" min="-2" max="2" step="1" value="${v}" data-cm="${k}" aria-valuetext="${w[v+2]}"></div>`}).join('')+(comOn()?'<div class="bts"><button class="btn gh sm" data-act="comReset">Reset to NBA defaults</button></div>':'')}
 function teamCard(){const u=UT();return `<div class="card"><h3>Your team</h3><p class="mute small" style="margin:0 0 8px">Now: <b>${esc(tn(u))}</b>, shown as <b>${esc(u.ab)}</b></p><label for="tcity">City or region <span class="mute">(optional)</span></label><input id="tcity" value="${esc(u.city||'')}" maxlength="20" autocomplete="off"><label for="tnick" style="margin-top:8px">Team name <span class="mute">(the short name)</span></label><input id="tnick" value="${esc(u.name||'')}" maxlength="14" autocomplete="off"><div class="bts"><button class="btn gh" data-act="renameTeam">Save team name</button></div><p class="mute small" style="margin:4px 0 0">Old news and past titles keep the old name, like real franchise history.</p></div>`}
 // What's new: newest first. Every change adds one short line here for the owner.
-const WHATS=[['Dec 18, 2026','New: rebuild challenges. When you start a Current NBA or All-time franchises league, pick Title in 5 seasons, No trades, Youth movement or Cellar to playoffs. Your goal and progress show on Home, and the season recap tells you if you pulled it off.'],['Dec 18, 2026','New: the 73-9 challenge. Spin for a random team and season, sign five players on $100M, and try to beat the 2015-16 Warriors. Open it from the start screen or the Menu.'],['Dec 18, 2026','New league types: all-time franchises, an all-time fantasy draft, and current NBA rosters. The game also works offline now.'],['Dec 17, 2026','MVP voting now uses Game Score, rebound leaders are more realistic, and backups get bench minutes by how good they are.']];
+const WHATS=[['Dec 18, 2026','A fresh look: softer cards with a little depth, nicer buttons, a clearer bottom bar, tidier tables and headings, and a more readable scoreboard in dark mode.'],['Dec 18, 2026','New: rebuild challenges. When you start a Current NBA or All-time franchises league, pick Title in 5 seasons, No trades, Youth movement or Cellar to playoffs. Your goal and progress show on Home, and the season recap tells you if you pulled it off.'],['Dec 18, 2026','New: the 73-9 challenge. Spin for a random team and season, sign five players on $100M, and try to beat the 2015-16 Warriors. Open it from the start screen or the Menu.'],['Dec 18, 2026','New league types: all-time franchises, an all-time fantasy draft, and current NBA rosters. The game also works offline now.'],['Dec 17, 2026','MVP voting now uses Game Score, rebound leaders are more realistic, and backups get bench minutes by how good they are.']];
 const whatsCard=()=>`<div class="card"><h3>What's new</h3><ul class="list small">${WHATS.slice(0,6).map(([d,t])=>`<li><span><b>${esc(d)}:</b> ${esc(t)}</span></li>`).join('')}</ul></div>`;
 function vMenu(){const ch=(S&&S.cfg&&S.cfg.chaos)||'real';return `<h2>Menu</h2>${S?teamCard():''}${whatsCard()}${w73Card()}${chMenuCard()}${S?`<div class="card"><h3>Realism vs chaos</h3><div class="seg sm" role="group" aria-label="Realism vs chaos">${CHL.map(([k,l])=>`<button class="${ch===k?'on':''}" data-act="setChaos" data-arg="${k}" aria-pressed="${ch===k}">${l}</button>`).join('')}</div><p class="mute small" style="margin:8px 0 0">${CHL.find(x=>x[0]===ch)[2]} Changes take effect from the next game.</p></div>${S?`<div class="card"><h3>League rules</h3><p style="margin:0">Roster slots<br><span class="mute small">2 GOATs, then Specialists, Role players and Bench</span></p><div class="seg sm" role="group" aria-label="Roster slots" style="margin:6px 0 12px"><button data-act="setSlots" data-arg="on" aria-pressed="${capsOn()}">On</button><button data-act="setSlots" data-arg="off" aria-pressed="${!capsOn()}">Off</button></div><p style="margin:0">Expansion drafts can take my players<br><span class="mute small">${S.conv?'At the switch to 30 teams, any of your players over the slot limits go into the draft. ':''}In later expansions, a new team can take one player outside your top 8.</span></p><div class="seg sm" role="group" aria-label="Include my team in expansion drafts" style="margin:6px 0 0"><button data-act="setUxd" data-arg="1" aria-pressed="${!!(S.cfg&&S.cfg.uxd)}">Yes</button><button data-act="setUxd" data-arg="0" aria-pressed="${!(S.cfg&&S.cfg.uxd)}">No</button></div><p class="mute small" style="margin:8px 0 0">${S.conv?`When Season ${S.year+(S.phase==='setup'?0:1)} starts, the league rebrands with NBA franchises and grows to 30 teams through an expansion draft. `:''}The league adds two teams every 20 seasons${S.teams.length>=40?' (it is at the 40-team maximum)':`, next in Season ${S.year+((21-S.year%20)%20||20)}`}.</p></div>`:''}<div class="card"><h3>Commissioner settings</h3><p class="mute small" style="margin:0 0 6px">Nudge the league's style. These change games from now on. Your build's career verdict always uses NBA defaults.</p>${comCard()}</div><div class="card"><h3>Sim audit</h3><p class="mute">Run a test season on a copy of your league and see how scoring, shooting, close games and stat leaders stack up against the real NBA.</p><button class="btn gh" data-act="audit">Open sim audit</button></div>`:''}<div class="card"><h3>Save</h3><p class="mute">${esc(cState)}. Progress saves after every action.</p><div class="bts">${window.__SA?'<button class="btn gh" data-act="fileSave">Save league to a file</button><button class="btn gh" data-act="fileLoad">Load a league file</button>':''}<button class="btn gh" data-act="copySave">Copy save code</button></div><input type="file" id="impf" accept=".goat,.txt,.json,application/octet-stream,text/plain" hidden><label for="imp">Load a save code</label><textarea id="imp" placeholder="Paste a save code here"></textarea><div class="bts"><button class="btn gh" data-act="loadSave">Load save</button></div>${S?bkCard():''}</div>
  <div class="card"><h3>Tips</h3><ul class="list"><li>Prices climb fast: a 99 is 47, a 90 is 29, an 80 is 15 and a 70 is 6. Two elite picks plus three bargains is a common shape.</li><li>Punt bonus: take a Shooting or Playmaking legend rated 50 or lower and your cap goes up by 5 for each, up to 110. Made for bigs and defenders.</li><li>Each pick also brings that legend's sub-ratings, like mid-range and 3PT for shooting.</li><li>Height and weight only set position and look. They don't change ratings.</li><li>Stars take the most shots, but efficiency drops when one player carries too much of the load.</li><li>Great passers create better shots for everyone. IQ matters late in close games and on team defense.</li><li>Elite finishers get to the line more and get blocked less. One great rebounder or rim protector lifts the whole team.</li><li>Coaches rest starters in blowouts and sit players in foul trouble. Six fouls and you're out.</li></ul></div>
