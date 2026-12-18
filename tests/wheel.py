@@ -22,6 +22,16 @@ DATA = """()=>{const W=__G.w73;const out={bad:[],n:0,minc:99,noMin:0,rk:0,tot:0,
  out.gswW=[1,2,3,4].map(k=>W.wSeason(g.map(x=>({...x})),k*91));
  return out}""" % json.dumps(TEAMS)
 
+# Depth: more real players per spin, award badges on cards, nobody twice in a roster, only franchises that existed.
+DEPTH = """()=>{const W=__G.w73,T=%s;const out={dup:[],tags:{},maxTags:0,fake:[],spin:{}};
+ for(const t of T)for(let y=1990;y<=2025;y++){const L=W.wRoster(t,y);const s=new Set();L.forEach(p=>{if(s.has(p.n))out.dup.push(t+y+' '+p.n);s.add(p.n);out.maxTags=Math.max(out.maxTags,p.tags.length)})}
+ const tg=(t,y,n)=>{const p=W.wRoster(t,y).find(x=>x.n===n);return p?p.tags.join('/'):'missing'};
+ out.tags={jordan95:tg('CHI',1995,'Michael Jordan'),pippen95:tg('CHI',1995,'Scottie Pippen'),hakeem93:tg('HOU',1993,'Hakeem Olajuwon'),shaq99:tg('LAL',1999,"Shaquille O'Neal"),malone95:tg('UTA',1995,'Karl Malone'),mutombo97:tg('ATL',1997,'Dikembe Mutombo'),howard95:tg('WAS',1995,'Juwan Howard'),curry15:tg('GSW',2015,'Stephen Curry')};
+ const Wt=W.wWeights();out.n=Wt.length;
+ Wt.forEach(([t,y])=>{if(((t==='TOR'||t==='MEM')&&y<1995)||(t==='NOP'&&y<2002)||(t==='CHA'&&(y===2002||y===2003)))out.fake.push(t+y)});
+ for(const y of [1995,1996,1997]){let s=0,w=0;Wt.filter(x=>x[1]===y).forEach(([t,yy,wt])=>{s+=wt*W.wRoster(t,yy).filter(p=>!p.fill).length;w+=wt});out.spin[y]=s/w}
+ return out}""" % json.dumps(TEAMS)
+
 # Best-squad search must match brute force; fit notes and share text must say the right things.
 EXTRAS = """()=>{const W=__G.w73,POS=['PG','SG','SF','PF','C'];const out={trials:0,bad:[],ms:0};
  const perms=[];(function pm(a,k){if(k===a.length){perms.push(a.slice());return}for(let i=k;i<a.length;i++){[a[k],a[i]]=[a[i],a[k]];pm(a,k+1);[a[k],a[i]]=[a[i],a[k]]}})([0,1,2,3,4],0);
@@ -101,6 +111,14 @@ with sync_playwright() as p:
     check(d['gsw'] == ['Stephen Curry', 'Klay Thompson', 'Andre Iguodala', 'Harrison Barnes', 'Draymond Green'], 'Warriors start Curry, Thompson, Iguodala, Barnes, Green')
     gm = sum(d['gswW']) / len(d['gswW'])
     check(68 <= gm <= 80, f"Warriors win about {gm:.0f} of 82 against generated opponents {d['gswW']}")
+
+    dp = pg.evaluate(DEPTH)
+    check(not dp['dup'] and dp['maxTags'] <= 3, f"nobody appears twice in a roster and a card shows at most 3 badges {dp['dup'][:3]}")
+    check(not dp['fake'] and dp['n'] == 1056, f"the wheel only lands on franchises that existed ({dp['n']} team-seasons) {dp['fake'][:3]}")
+    check(all(dp['spin'][str(y)] >= 5 for y in (1995, 1996, 1997)), f"a 1995-97 spin offers {min(dp['spin'].values()):.1f}+ real players on average {dict((k, round(v, 1)) for k, v in dp['spin'].items())}")
+    tg = dp['tags']
+    check(tg['jordan95'] == 'MVP/Finals MVP/Scoring champ' and tg['hakeem93'] == 'MVP/Finals MVP/DPOY' and tg['shaq99'].startswith('MVP/Finals MVP'), f"award badges show on old seasons {tg['jordan95']} | {tg['hakeem93']}")
+    check(tg['pippen95'] == 'All-NBA 1st' and tg['malone95'] == 'All-NBA 1st' and tg['howard95'] == 'All-NBA 3rd' and tg['mutombo97'] == 'DPOY/All-NBA 3rd' and tg['curry15'].startswith('MVP'), f"All-NBA team and DPOY badges {tg['pippen95']} | {tg['howard95']} | {tg['mutombo97']}")
 
     ex = pg.evaluate(EXTRAS)
     check(not ex['bad'], f"best-squad search matches brute force over {ex['trials']} spins ({ex['ms'] / ex['trials']:.0f} ms each) {ex['bad'][:2]}")
