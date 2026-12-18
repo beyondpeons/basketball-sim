@@ -2,17 +2,21 @@
   "how_to_use": "Items are in priority order. A scheduled run fixes open GitHub issues first, then takes the first item with status todo, builds it in one small pull request, and sets it to done. Big items can be split: ship a solid first part and add the rest back as a new todo. Items marked needs-owner wait for the owner.",
   "vision": "An all-in-one, fun NBA app for one person, played on an Android phone, often offline. He loves: GOATED (build a player from legends' ratings under a budget), GOATED-style leagues, the 73-9 game (build a team to beat the 2015-16 Warriors), custom-drafting legends and current players like old NBA 2K, running CPU leagues to see how his team does, and Kenny's NBA 2K rebuild videos. He loves stats and realism checked against real NBA numbers. Keep it mobile-first and fast, no pop-ups, no unprompted prompts, no injuries, no All-Star weekend. Player ratings for real players are rough estimates for fun.",
   "owner_choices": {
-    "build_first": ["73-9 Warriors challenge", "Kenny-style rebuilds"],
+    "build_first": [
+      "73-9 Warriors challenge",
+      "Kenny-style rebuilds"
+    ],
     "73-9_format": "Both: a 7-game series against the 2015-16 Warriors, and a full 82-game season to beat 73-9 followed by a series against them.",
-    "rebuild_style": "Preset challenges (for example: title within 5 seasons, or no trades allowed)."
+    "rebuild_style": "Preset challenges (for example: title within 5 seasons, or no trades allowed).",
+    "73-9_reference": "Owner loves hoopsmatic.com's 73-9 game: a wheel spins to a random team, you sign one player from it, 5 spins for 5 slots on a $100M bankroll, re-spin costs $10M, then it sims and shows your win % vs the 2015-16 Warriors plus the best squad you could have signed. Its appeal is that it is HARD: on its daily leaderboard the best score was about 75% and most good builds land 50-60%; the owner's first try was 32%. Follow the spirit, not every detail."
   },
   "items": [
     {
-      "id": "warriors-series",
+      "id": "warriors-73-9",
       "status": "todo",
-      "title": "73-9 challenge, part 1: build a team to beat the 2015-16 Warriors in a 7-game series",
-      "details": "A separate mini-game reachable from the start screen and the Menu, saved apart from the league so it never touches league saves. Add the 2015-16 Warriors (Curry, Thompson, Green, Barnes, Bogut, Iguodala, Livingston, Ezeli, Speights, Barbosa, Rush, Varejao, Clark) at their 2016 ratings, reusing NBA legend data where the player exists and ARCH templates otherwise. The player builds an 8-man roster from the 266 legends under a budget using each legend's price (the c field), GOATED-style, with a few random franchise rolls or a free pick list. Then sim a best-of-7 with box scores, keep his best result and a short history of attempts.",
-      "done_when": "From a fresh app you can build a team, play the 7-game series, see the box scores and result, and your best result is remembered after a reload. A well-built team wins sometimes, a weak one rarely."
+      "title": "73-9 challenge: spin, sign 5, beat the 2015-16 Warriors",
+      "details": "A separate mini-game opened from the start screen and the Menu, saved apart from league saves. Bankroll $100M in display money. Each spin lands on a random franchise; the player signs ONE player from that franchise's pool: its all-time legends (from the legend data's real-life teams) plus its 2025-26 players (NOWD). Price comes off the bankroll and follows a steep rating curve so stars are expensive and role players cheap, with some bargains mixed in. 5 spins fill PG, SG, SF, PF, C; only affordable players can be signed, so spending big early leaves minimum guys for the last slot. A re-spin costs $10M. Any player can fill any open slot, but playing out of position hurts (use position and height). The 2015-16 Warriors start Curry, Thompson, Iguodala, Barnes and Green at their 2016 ratings. Give both teams the same generic replacement bench so it is your five against their five. Results: an 82-game season record against varied opponents, and the headline number, your win % and average margin over at least 200 simulated games against the Warriors. Keep a history of attempts and a personal best. Tune for difficulty: typical builds should win about 25-45%, the best squad you could have built from your spins about 40-60%, and only a smart, lucky build should get past 65%. Check this by simulating many random and greedy builds in a test.",
+      "done_when": "From a fresh app you can spin, sign 5 players, re-spin, see the season record and win % against the Warriors, and your best result survives a reload. A test confirms the difficulty targets."
     },
     {
       "id": "rebuild-challenges",
@@ -22,11 +26,11 @@
       "done_when": "Each preset can be picked at league start, its rules apply, progress shows on Home, and success or failure is recorded."
     },
     {
-      "id": "warriors-season",
+      "id": "warriors-73-9-extras",
       "status": "todo",
-      "title": "73-9 challenge, part 2: beat 73-9 in a full season, then face the Warriors",
-      "details": "Extend the 73-9 challenge: the built team plays a full 82-game season in a 30-team league that includes the 2015-16 Warriors, tracking the chase for 74 wins, then plays a best-of-7 against the Warriors. Show season record vs 73-9 along the way.",
-      "done_when": "You can play the full season and the series, with the record chase shown on screen and the best result remembered."
+      "title": "73-9 challenge extras",
+      "details": "Add: (1) Best squad you could've signed: search the affordable combinations from the teams you landed on, show its win % and the swaps that would have helped most. (2) Fit notes on the result, for example too many high-usage scorers or someone out of position. (3) Daily board: the same spins for everyone on a given date (seeded by date) with your best per day kept. (4) Watch the series: play a best-of-7 against the Warriors with box scores. (5) Share result: copyable text with your five, record and win %.",
+      "done_when": "All five extras work on the results screen."
     },
     {
       "id": "nba-scoring",
