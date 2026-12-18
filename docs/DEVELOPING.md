@@ -24,4 +24,5 @@ It runs three ways: as a Claude artifact, as an offline app on GitHub Pages, and
 - Keep it a single self-contained `index.html`. Old saves must keep loading: add fields with defaults and bump `SV` + `migrate()` when the shape changes.
 - After engine changes run `python3 tests/audit.py 2` (all lines should read OK) and `python3 tests/smoke.py 2` (no errors).
 - `sw.js` serves the cache first and refreshes it in the background, so edits to existing files need nothing else. Bump `CACHE` in `sw.js` only if you add or rename files, and add new files to `CORE`.
+- Add a dated one-line entry at the top of `WHATS` (the Menu's What's new card) for every change the owner would notice.
 - Write player-facing text in plain, friendly sentences. Real-player ratings are rough estimates for fun.
