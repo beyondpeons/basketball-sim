@@ -41,9 +41,16 @@
     },
     {
       "id": "warriors-73-9-depth",
+      "status": "done",
+      "title": "73-9 depth parts 1-2: badges and real role players for 1992-93 to 2000-01",
+      "details": "Shipped (Dec 18, 2026): (a) badges for MVP, Finals MVP, Defensive Player of the Year, scoring champ and All-NBA 1st/2nd/3rd for 1990-2024 (WAWD + wTags), which also fixed MVP/scoring champ badges that never showed on old seasons; (b) real role players in WX for 1992-93 through 2000-01 (a spin there offers 5+ real names; tests/wheel.py DEPTH checks 1992-2000); (c) the wheel skips seasons before a franchise existed; (d) Detlef Schrempf's stints fixed (Indiana to 1992-93, Seattle from 1993-94). The rest moved to warriors-73-9-depth-3.",
+      "done_when": "A random 1992-2000 spin usually offers 5 or more real named players and tests/wheel.py still passes its difficulty targets."
+    },
+    {
+      "id": "warriors-73-9-depth-3",
       "status": "todo",
-      "title": "73-9 depth part 2: more seasons of real role players, real stat lines, real draft years",
-      "details": "Shipped so far (Dec 18, 2026): (a) badges for MVP, Finals MVP, Defensive Player of the Year, scoring champ and All-NBA 1st/2nd/3rd for 1990-2024 (WAWD + wTags), which also fixed MVP/scoring champ badges that never showed on old seasons; (b) real role players in WX for 1995-96 through 2000-01 (a spin there offers about 6 real names); (c) the wheel skips seasons before a franchise existed. Still to do: (1) the same real role players for 1990-94 and 2001-04 (about 29 team-seasons per year; format is in docs/DEVELOPING.md, check names against legends so nobody repeats); extend the DEPTH check in tests/wheel.py to the new years. (2) Stat lines are still estimated from ratings; use real per-season PPG/RPG/APG/FG% for the stars where you know them. (3) 2025-26 rookie-deal tags use age 23 or younger as a stand-in; store real draft years. (4) Spin weighting favors team-seasons with more legends; check it still feels random once more seasons have real players.",
+      "title": "73-9 depth part 3: role players for 1990-91, 1991-92 and 2001-2004, real stat lines, real draft years",
+      "details": "(1) Real role players for 1990-91 and 1991-92 (WX keys 1990 and 1991) and for 2001-04 (keys 2001-2004; about 29 team-seasons per year; format is in docs/DEVELOPING.md, check names against legends so nobody repeats); extend the DEPTH check in tests/wheel.py to the new years (it covers 1992-2000 now). (2) Stat lines are still estimated from ratings; use real per-season PPG/RPG/APG/FG% for the stars where you know them. (3) 2025-26 rookie-deal tags use age 23 or younger as a stand-in; store real draft years. (4) Spin weighting favors team-seasons with more legends; check it still feels random once more seasons have real players. (5) The 1992-94 rows were written from memory: a few mid-season trades sit with the team the player finished with, so spot-check team-year assignments.",
       "done_when": "A random 1990-2004 spin usually offers 5 or more real named players (tests/wheel.py DEPTH check covers every year), and tests/wheel.py still passes its difficulty targets."
     },
     {
