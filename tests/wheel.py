@@ -42,6 +42,17 @@ EXTRAS = """()=>{const W=__G.w73,POS=['PG','SG','SF','PF','C'];const out={trials
  out.notes=n1;out.flag=n1.some(t=>/out of position at PG/.test(t)&&t.includes("O'Neal"));
  return out}"""
 
+# Daily board: same spins for the same date whatever you do, different on another date, and the best result of the day is kept.
+DAILY = """async()=>{const G=__G,A=G.ACT,K='bag-7390-v1',POS=['PG','SG','SF','PF','C'];window.__SYNC=true;const run=()=>JSON.parse(localStorage.getItem(K)).run;const out={};
+ const seq=day=>{window.__W_DAY=day;A.w73open();A.w73daily();const s=[run().cur.join('')];for(let i=0;i<5;i++){A.w73respin();s.push(run().cur.join(''))}return s};
+ const a=seq('2026-03-14'),b=seq('2026-03-14'),c=seq('2026-03-15');
+ out.same=JSON.stringify(a)===JSON.stringify(b);out.diff=JSON.stringify(a)!==JSON.stringify(c);out.uniq=new Set(a).size===a.length;
+ const full=async day=>{window.__W_DAY=day;A.w73open();A.w73daily();for(let k=0;k<5;k++){const R=run();const L=G.w73.wRoster(R.cur[0],R.cur[1]).slice().sort((x,y)=>x.price-y.price);const q=POS.find(x=>!R.slots[x]);const have=Object.values(R.slots).filter(Boolean).map(x=>x.n);const p=L.find(x=>!have.includes(x.n));A.w73sign(q+'~'+p.id);if(k<4)A.w73spin()}
+  await new Promise(r=>setTimeout(r,1500));return JSON.parse(localStorage.getItem(K))};
+ await full('2026-03-16');const d=await full('2026-03-16');const h=d.hist.filter(x=>x.day==='2026-03-16');
+ out.runs=h.length;out.best=d.daily['2026-03-16']&&d.daily['2026-03-16'].pct;out.max=Math.max(...h.map(x=>x.pct));out.share=G.w73.wShareText(null,d.run).split('\\n')[0];
+ return out}"""
+
 STRAT = """(o)=>{const G=__G,W=G.w73;const POS=['PG','SG','SF','PF','C'];
  const perms=[];(function pm(a,k){if(k===a.length){perms.push(a.slice());return}for(let i=k;i<a.length;i++){[a[k],a[i]]=[a[i],a[k]];pm(a,k+1);[a[k],a[i]]=[a[i],a[k]]}})([0,1,2,3,4],0);
  const fo=p=>p.fo||(p.fo=POS.map(s=>W.wFitO(p,s)));
@@ -95,6 +106,11 @@ with sync_playwright() as p:
     check(not ex['bad'], f"best-squad search matches brute force over {ex['trials']} spins ({ex['ms'] / ex['trials']:.0f} ms each) {ex['bad'][:2]}")
     check(ex['flag'] and len(ex['notes']) <= 5, f"fit notes flag a center at point guard {ex['notes'][:1]}")
 
+    dl = pg.evaluate(DAILY)
+    check(dl['same'] and dl['diff'] and dl['uniq'], 'daily spins are the same for the same date (re-spins too) and differ on another date')
+    check(dl['runs'] == 2 and dl['best'] is not None and abs(dl['best'] - dl['max']) < 1e-9 and 'daily 2026-03-16' in dl['share'], f"daily board keeps the best of two runs ({dl['best']}) and the share text names the day")
+    pg.evaluate("()=>{window.__W_DAY=null;window.__SYNC=false;localStorage.removeItem('bag-7390-v1')}"); pg.reload(); pg.wait_for_timeout(300)
+
     print('FLOW')
     pg.click('[data-act=w73open]'); pg.click('[data-act=w73start]')
     for i in range(5):
@@ -115,7 +131,19 @@ with sync_playwright() as p:
     lines = share.split('\n')
     check(shown and lines[0].startswith('73-9: ') and 'vs the 2015-16 Warriors' in lines[0] and sum(l[:2] in ('PG', 'SG', 'SF', 'PF') or l.startswith('C ') for l in lines) == 5 and 'Spent $' in share,
           'Copy result copies or shows the text with the record, win % and all five players')
+    pg.click('[data-act=w73ser]'); pg.wait_for_selector('[data-act=w73serPlay]')
+    for i in range(7):
+        bt = pg.query_selector('[data-act=w73serPlay]')
+        if not bt: break
+        bt.click()
+    ser = pg.evaluate("()=>JSON.parse(localStorage.getItem('bag-7390-v1')).run.res.ser")
+    check(ser and ser['done'] and max(ser['w'], ser['l']) == 4 and ser['w'] + ser['l'] == len(ser['g']) and 4 <= len(ser['g']) <= 7 and all(len(g['a']) >= 5 and len(g['b']) >= 5 for g in ser['g']),
+          f"best-of-7 series plays to four wins with box scores ({ser['w']}-{ser['l']} in {len(ser['g'])} games)")
+    check('box score' in pg.inner_text('main') and ('win the series' in pg.inner_text('main')), 'series screen shows the winner and a box score')
     pg.reload(); pg.wait_for_timeout(300); pg.click('[data-act=w73open]'); pg.wait_for_timeout(200)
+    pg.click('[data-act=w73ser]'); pg.wait_for_timeout(200)
+    check('win the series' in pg.inner_text('main'), 'series result survives a reload')
+    pg.click('[data-act=w73serBack]'); pg.wait_for_timeout(100)
     check('Win % vs the 2015-16 Warriors' in pg.inner_text('main'), 'result survives a reload')
     pg.click('[data-act=w73start]'); pg.wait_for_selector('.wcard', timeout=8000)
     pg.click('[data-act=w73restart]'); pg.wait_for_timeout(100)
