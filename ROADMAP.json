@@ -1,0 +1,68 @@
+{
+  "how_to_use": "Items are in priority order. A scheduled run takes the first item with status todo, builds it in one small pull request, then sets it to done. Items marked needs-owner wait for the owner to decide.",
+  "items": [
+    {
+      "id": "nba-scoring",
+      "status": "todo",
+      "title": "Tame scoring leaders in the Current NBA league",
+      "details": "In the Current NBA league type, the top scorers average 33-35 points (Brunson, SGA, Curry). Real leaders are around 30-33. Adjust the roster ratings in nowRosters()/NOWD or their usage shape so the leader lands at 30-33 without changing the classic Build-a-GOAT engine numbers.",
+      "done_when": "A full simulated Current NBA season has a scoring leader between 30 and 33.5 PPG over two test seasons, and tests/audit.py 2 still reads OK."
+    },
+    {
+      "id": "eras",
+      "status": "todo",
+      "title": "League eras on the History tab",
+      "details": "Name stretches of league history after whoever dominated them (for example The Kincaid Era, Seasons 4-11) using titles, MVPs and Finals trips, and show them as a timeline on the History tab.",
+      "done_when": "After 15+ simulated seasons the History tab shows 2 or more named eras with season ranges and the reasons behind them."
+    },
+    {
+      "id": "draft-scouting",
+      "status": "todo",
+      "title": "Scouting fog for draft prospects",
+      "details": "Before the draft, prospects show an OVR range (like 78-86) instead of an exact number. The user gets 3 scouting visits per draft that narrow a prospect's range to the true value. CPU teams keep using true values. Ranges should sometimes hide steals and busts.",
+      "done_when": "The draft board shows ranges, scouting narrows them, and drafted players show their real ratings afterward."
+    },
+    {
+      "id": "draft-day-trades",
+      "status": "todo",
+      "title": "Trade picks during the draft",
+      "details": "Let the user trade up or down while the draft is running, using the existing trade valuation for picks. No pop-ups: it lives on the draft screen.",
+      "done_when": "The user can swap their pick for another team's pick plus or minus a player during the draft, and the draft order updates."
+    },
+    {
+      "id": "chemistry",
+      "status": "todo",
+      "title": "Team chemistry",
+      "details": "Lineups that stay together build a small boost over a season (cap around +1 rating point), and trades reset part of it. Show it on the team page. Keep the effect small enough that tests/audit.py stays OK.",
+      "done_when": "Chemistry shows on team pages, changes with trades, and audit stays OK."
+    },
+    {
+      "id": "personalities",
+      "status": "todo",
+      "title": "Player personalities",
+      "details": "Give players a personality (loyal, ring-chaser, competitor, easygoing). Ring-chasers on losing teams ask out through the news feed only, never a pop-up. Loyal players get a small boost after 6+ seasons with one team. Show the trait on the player page.",
+      "done_when": "Traits show on player pages and drive news items and small effects."
+    },
+    {
+      "id": "time-machine",
+      "status": "todo",
+      "title": "Time machine series",
+      "details": "Play a best-of-7 exhibition between the user's current team and one of their past title teams, or the best team in league history, using the players' ratings from those seasons. It must not change league stats or records.",
+      "done_when": "The series can be played from the History tab and leaves league stats untouched."
+    },
+    {
+      "id": "fantasy-draft-options",
+      "status": "todo",
+      "title": "Options for the all-time fantasy draft",
+      "details": "Before the draft, let the user choose rounds (8-13), whether current players are in the pool, and their draft slot (random or a chosen pick).",
+      "done_when": "The options appear on the start screen when All-time fantasy draft is chosen and work end to end."
+    },
+    {
+      "id": "nba-2026-27-rosters",
+      "status": "needs-owner",
+      "title": "Update Current NBA rosters to 2026-27",
+      "details": "Rosters are from the start of 2025-26. Updating them needs a web search for trades, free agency and the 2026 draft. Ask the owner before doing this because it uses a lot of usage.",
+      "done_when": "Owner approves and the rosters match the 2026-27 season."
+    }
+  ]
+}
