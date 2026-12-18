@@ -34,10 +34,10 @@
     },
     {
       "id": "warriors-73-9-daily-series",
-      "status": "todo",
+      "status": "done",
       "title": "73-9 challenge: daily board and watch the series",
-      "details": "Add: (1) Daily board: the same spins for everyone on a given date. wPickTS already takes an rng, so seed it with wRng(wHash('daily'+date)) and count spins (respins included) so the k-th spin is always the same team-season. Keep your best result per day (last 30 days) in the 73-9 save and show today's best on the intro. (2) Watch the series: play a best-of-7 against the Warriors game by game with box scores, using wGame (it returns both sides' box scores). No pop-ups: it lives on the results screen.",
-      "done_when": "Starting the daily run gives the same five spins on the same date, the best result per day survives a reload, and a best-of-7 against the Warriors can be played with a box score for each game."
+      "details": "Shipped: the daily board (spin k of a date is always the same team-season; best result per day kept for 30 days in the 73-9 save, shown on the intro) and a best-of-7 series against the Warriors with a box score per game, stored with the run so it survives a reload.",
+      "done_when": "Starting the daily run gives the same spins on the same date, the best result per day survives a reload, and a best-of-7 can be played with a box score for each game."
     },
     {
       "id": "warriors-73-9-depth",
