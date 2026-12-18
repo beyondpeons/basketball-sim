@@ -20,9 +20,16 @@ It runs three ways: as a Claude artifact, as an offline app on GitHub Pages, and
 - UI: `render()` → `renderRaw()`; views are `v*` functions returning HTML strings; clicks go through `data-act` → `ACT` (sync) or `ASYNC` (background sims with a progress bar).
 - `window.__G` exposes internals for tests.
 
+## 73-9 challenge (separate mini-game)
+- Lives in one block after `ACT`, starting at `// ---------- 73-9 challenge`. It needs no league (`S`) and saves apart in localStorage key `bag-7390-v1` (`W7`), so `doNew()` and league saves never touch it. Opened with `ui.w73` (`renderRaw` shows `vW73()`); entry buttons are on the start screen and in the Menu.
+- Data: `WLG` (legend → birth year, prime season, team stints as `TEAM:first-last`, season = start year), `WMVP`/`WSCR` (award tags), `WX` (extra real players per team-season). 2025-26 rosters come from `NOWD`. Teams with few real players get seeded made-up role players (`wFiller`), so every spin offers 6+ players and one minimum-salary option.
+- A legend's listed ratings are his prime; `wAgeR` fades him with `ageStep`. `wPrice` sets the contract: market price from the previous season's rating (breakouts cheap, fading stars overpaid), rookie scale in career seasons 1-4, vets discounted. `wFit` applies the out-of-position penalty (height vs slot, plus distance from his natural spot). `wLine` estimates the card's stat line (fitted to the sim's own box scores).
+- The sim reuses `ctxFrom` + `simCore` directly with plain player objects (`wGame`), with `LA` set to `W_LA` and `COMOFF` on, restored afterwards. Difficulty is tuned with `W_P.gb` (the Warriors' chemistry bonus), the price curve `W_P`, and the opponent strengths in `wOpps`.
+- After touching any of that, run `python3 tests/wheel.py`: it checks the data, clicks through a full run, and checks that typical builds win about 25-45% against the Warriors and the best squad from the spins about 40-60%.
+
 ## Rules
 - Keep it a single self-contained `index.html`. Old saves must keep loading: add fields with defaults and bump `SV` + `migrate()` when the shape changes.
-- After engine changes run `python3 tests/audit.py 2` (all lines should read OK) and `python3 tests/smoke.py 2` (no errors).
+- After engine changes run `python3 tests/audit.py 2` (all lines should read OK) and `python3 tests/smoke.py 2` (no errors). After 73-9 changes run `python3 tests/wheel.py`.
 - `sw.js` serves the cache first and refreshes it in the background, so edits to existing files need nothing else. Bump `CACHE` in `sw.js` only if you add or rename files, and add new files to `CORE`.
 - Add a dated one-line entry at the top of `WHATS` (the Menu's What's new card) for every change the owner would notice.
 - Write player-facing text in plain, friendly sentences. Real-player ratings are rough estimates for fun.
