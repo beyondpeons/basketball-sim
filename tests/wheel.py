@@ -29,7 +29,7 @@ DEPTH = """()=>{const W=__G.w73,T=%s;const out={dup:[],tags:{},maxTags:0,fake:[]
  out.tags={jordan95:tg('CHI',1995,'Michael Jordan'),pippen95:tg('CHI',1995,'Scottie Pippen'),hakeem93:tg('HOU',1993,'Hakeem Olajuwon'),shaq99:tg('LAL',1999,"Shaquille O'Neal"),malone95:tg('UTA',1995,'Karl Malone'),mutombo97:tg('ATL',1997,'Dikembe Mutombo'),howard95:tg('WAS',1995,'Juwan Howard'),curry15:tg('GSW',2015,'Stephen Curry')};
  const Wt=W.wWeights();out.n=Wt.length;
  Wt.forEach(([t,y])=>{if(((t==='TOR'||t==='MEM')&&y<1995)||(t==='NOP'&&y<2002)||(t==='CHA'&&(y===2002||y===2003)))out.fake.push(t+y)});
- for(const y of [1992,1993,1994,1995,1996,1997,1998,1999,2000]){let s=0,w=0;Wt.filter(x=>x[1]===y).forEach(([t,yy,wt])=>{s+=wt*W.wRoster(t,yy).filter(p=>!p.fill).length;w+=wt});out.spin[y]=s/w}
+ for(const y of [1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001]){let s=0,w=0;Wt.filter(x=>x[1]===y).forEach(([t,yy,wt])=>{s+=wt*W.wRoster(t,yy).filter(p=>!p.fill).length;w+=wt});out.spin[y]=s/w}
  return out}""" % json.dumps(TEAMS)
 
 # Best-squad search must match brute force; fit notes and share text must say the right things.
@@ -115,7 +115,7 @@ with sync_playwright() as p:
     dp = pg.evaluate(DEPTH)
     check(not dp['dup'] and dp['maxTags'] <= 3, f"nobody appears twice in a roster and a card shows at most 3 badges {dp['dup'][:3]}")
     check(not dp['fake'] and dp['n'] == 1056, f"the wheel only lands on franchises that existed ({dp['n']} team-seasons) {dp['fake'][:3]}")
-    check(all(dp['spin'][str(y)] >= 5 for y in range(1992, 2001)), f"a 1992-2000 spin offers {min(dp['spin'].values()):.1f}+ real players on average {dict((k, round(v, 1)) for k, v in dp['spin'].items())}")
+    check(all(dp['spin'][str(y)] >= 5 for y in [1990, 1991] + list(range(1992, 2002))), f"a 1990-2001 spin offers {min(dp['spin'].values()):.1f}+ real players on average {dict((k, round(v, 1)) for k, v in dp['spin'].items())}")
     tg = dp['tags']
     check(tg['jordan95'] == 'MVP/Finals MVP/Scoring champ' and tg['hakeem93'] == 'MVP/Finals MVP/DPOY' and tg['shaq99'].startswith('MVP/Finals MVP'), f"award badges show on old seasons {tg['jordan95']} | {tg['hakeem93']}")
     check(tg['pippen95'] == 'All-NBA 1st' and tg['malone95'] == 'All-NBA 1st' and tg['howard95'] == 'All-NBA 3rd' and tg['mutombo97'] == 'DPOY/All-NBA 3rd' and tg['curry15'].startswith('MVP'), f"All-NBA team and DPOY badges {tg['pippen95']} | {tg['howard95']} | {tg['mutombo97']}")
