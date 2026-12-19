@@ -1,7 +1,7 @@
 // Offline support: everything the game needs is cached on first visit.
 // Pages load instantly from the cache, then quietly check for a newer version
 // in the background; an update shows up the next time the game opens.
-const CACHE = 'goat-league-v1';
+const CACHE = 'goat-league-v2';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'fonts/fonts.css',
   'fonts/anton-latin-400-normal.woff2',
@@ -12,7 +12,9 @@ const CORE = [
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache, so a new version stores fresh files
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
