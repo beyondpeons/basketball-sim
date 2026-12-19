@@ -135,6 +135,9 @@ with sync_playwright() as p:
     au = pg.evaluate(AUTO)
     check(not au['bad'] and au['taken'] != 'C' and au['bestOf'] and au['full'] is None, f"a signing goes to his own position, else the best open slot ({au['taken']} for a center) {au['bad'][:3]}")
 
+    rl = pg.evaluate("()=>{const h=__G.w73.wReelHTML([['LAL',2000],['BOS',1986],['CHI',1996]]);const d=document.createElement('div');d.innerHTML=h;return [d.querySelectorAll('.rc').length,d.querySelectorAll('.rc.mid').length,d.querySelector('.mid').textContent]}")
+    check(rl[0] == 3 and rl[1] == 1 and "BOS '87" in rl[2], f'spin reel shows three team-seasons with the middle one in the window {rl[2]}')
+
     ex = pg.evaluate(EXTRAS)
     check(not ex['bad'], f"best-squad search matches brute force over {ex['trials']} spins ({ex['ms'] / ex['trials']:.0f} ms each) {ex['bad'][:2]}")
     check(ex['flag'] and len(ex['notes']) <= 5, f"fit notes flag a center at point guard {ex['notes'][:1]}")
@@ -146,12 +149,16 @@ with sync_playwright() as p:
 
     print('FLOW')
     pg.click('[data-act=w73open]'); pg.click('[data-act=w73start]')
-    for i in range(5):
-        pg.wait_for_selector('.wcard', timeout=8000)
+    def pick_best():
         best = None; bp = -1
         for c in pg.query_selector_all('.wcard:not(.off) .wmain'):
             pr = float(re.search(r'\$(\d+\.\d)M', c.inner_text()).group(1))
             if pr > bp and pr <= 25: bp = pr; best = c
+        return best
+    run = lambda: pg.evaluate("()=>JSON.parse(localStorage.getItem('bag-7390-v1')).run")
+    for i in range(5):
+        pg.wait_for_selector('.wcard', timeout=8000)
+        best = pick_best()
         if i == 0:
             cols = pg.eval_on_selector_all('.wcol', 'els=>els.map(e=>e.querySelector(".wch").innerText.split(/\\s/)[0])')
             check(cols == ['PG', 'SG', 'SF', 'PF', 'C'] and pg.query_selector('.pchip') is None and pg.query_selector('select') is None, f'pick screen has one column per position and no slot buttons or dropdown {cols}')
@@ -163,14 +170,30 @@ with sync_playwright() as p:
             pg.click('[data-act=w73undo]'); pg.wait_for_selector('.wcard')
             r2 = pg.evaluate("()=>JSON.parse(localStorage.getItem('bag-7390-v1')).run")
             check(all(v is None for v in r2['slots'].values()) and r2['bank'] == r0['bank'] and r2['cur'] == r0['cur'], 'Undo gives back the slot, the money and the same roster')
-            best = None; bp = -1
-            for c in pg.query_selector_all('.wcard:not(.off) .wmain'):
-                pr = float(re.search(r'\$(\d+\.\d)M', c.inner_text()).group(1))
-                if pr > bp and pr <= 25: bp = pr; best = c
+            best = pick_best()
+        if i == 1:
+            # swap and move: tap a filled box, then another box
+            r_before = run(); nm2 = best.query_selector('.wnm').inner_text()
+            best.click(); pg.wait_for_selector('[data-act=w73undo]')
+            r1 = run(); filled = [q for q, v in r1['slots'].items() if v]; opens = [q for q, v in r1['slots'].items() if not v]
+            sa, sb = filled[0], filled[1]; na, nb = r1['slots'][sa]['n'], r1['slots'][sb]['n']
+            pg.click(f'.wslotrow [data-arg={sa}]')
+            check(pg.query_selector('.wslot.sel') is not None, 'tapping a filled slot box selects it')
+            pg.click(f'.wslotrow [data-arg={sb}]')
+            r2 = run(); check(r2['slots'][sa]['n'] == nb and r2['slots'][sb]['n'] == na and r2['bank'] == r1['bank'], 'tapping two filled boxes swaps the players and costs nothing')
+            o = opens[0]; pg.click(f'.wslotrow [data-arg={sa}]'); pg.click(f'.wslotrow [data-arg={o}]')
+            r3 = run(); check(r3['slots'][o]['n'] == nb and r3['slots'][sa] is None, 'a filled box then an open box moves him there')
+            pg.click(f'.wslotrow [data-arg={o}]'); pg.click(f'.wslotrow [data-arg={o}]')
+            check(run()['slots'][o]['n'] == nb and pg.query_selector('.wslot.sel') is None, 'tapping the same box twice cancels')
+            pg.click('[data-act=w73undo]'); pg.wait_for_selector('.wcard')
+            r4 = run(); left = [v['n'] for v in r4['slots'].values() if v]
+            check(len(left) == 1 and nm2 not in left and r4['bank'] == r_before['bank'], 'Undo removes the last signing wherever he was moved to, and refunds him')
+            best = pick_best()
         best.click()
         if i < 4: pg.wait_for_selector('[data-act=w73spin]'); pg.click('[data-act=w73spin]')
     pg.wait_for_selector('.verdict', timeout=30000)
     txt = pg.inner_text('main')
+    check(len(pg.query_selector_all('.h2h')) == 5 and 'Head to head' in txt, 'result shows a head-to-head bar for each of the five slots')
     check(re.search(r'\d+-\d+', txt) is not None and 'Win % vs the 2015-16 Warriors' in txt and 'New personal best' in txt, 'result screen shows record, win % and personal best')
     check('Best squad you' in txt and 'Fit notes' in txt, 'result shows the best squad and fit notes')
     pg.click('[data-act=w73share]'); pg.wait_for_timeout(300)

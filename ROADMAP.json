@@ -76,9 +76,9 @@
     },
     {
       "id": "warriors-73-9-move-signed",
-      "status": "todo",
-      "title": "73-9: move or swap a signed player between slots",
-      "details": "With auto-slotting a second player at the same position goes to the nearest open slot, so an early signing can leave an awkward fit (a center at PF) that a later swap would fix. Let the player tap two filled slot boxes to swap them, free of charge, before the last signing. No pop-ups. Keep Undo working and re-run tests/wheel.py.",
+      "status": "done",
+      "title": "73-9: swap or move a signed player between slots",
+      "details": "Shipped (Dec 19, 2026): tap a filled slot box, then another filled box to swap, or an open box to move him; tapping the same box again cancels; costs nothing; Undo keeps pointing at the last signing. Also shipped with it: the dark arcade look for all 73-9 screens (body.w73m), the spin reel, the win ring and head-to-head bars on the results.",
       "done_when": "Two filled slot boxes can be swapped, the fit rating updates, and tests/wheel.py passes."
     },
     {
