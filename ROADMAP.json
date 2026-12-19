@@ -55,10 +55,17 @@
     },
     {
       "id": "warriors-73-9-depth-4",
+      "status": "done",
+      "title": "73-9 depth part 4: role players for 2002-03 to 2004-05",
+      "details": "Shipped (Dec 19, 2026): real role players in WX for 2002-03, 2003-04 and 2004-05 (88 team-seasons, about 400 players; a spin in those years now offers about 8 real names, up from 2 to 3). tests/wheel.py DEPTH now checks 5+ real players per spin for every year 1990-2004. Rows were written from memory; a mid-season trade sits with the team the player finished with, and Charlotte only has rows for 2004-05 (the Bobcats' first year). The rest moved to warriors-73-9-depth-5.",
+      "done_when": "A random 2002-2004 spin usually offers 5 or more real named players and tests/wheel.py still passes its difficulty targets."
+    },
+    {
+      "id": "warriors-73-9-depth-5",
       "status": "todo",
-      "title": "73-9 depth part 4: role players for 2002-03 to 2004-05 and later, real stat lines, real draft years",
-      "details": "(1) Real role players for 2002-03, 2003-04 and 2004-05 (WX keys 2002-2004; about 29-30 team-seasons per year; format is in docs/DEVELOPING.md, check names against legends so nobody repeats). Every year from 2005-06 to 2024-25 (keys 2005-2024) is just as thin, about 2.5-3 real names per spin, so after 2004 keep going three seasons at a time, and extend the DEPTH check in tests/wheel.py to each new year (it covers 1990-2001 now). (2) Stat lines are still estimated from ratings (short guards show odd FG%, for example Michael Adams at 36%); use real per-season PPG/RPG/APG/FG% for the stars where you know them. (3) Rookie-deal tags use age 23 or younger as a stand-in (for the 2025-26 rosters and for WX rows); store real draft years. (4) Spin weighting favors team-seasons with more legends; check it still feels random once more seasons have real players. (5) Spot-check team-year assignments in the rows written from memory (1990-94 and 2001): a few mid-season trades sit with the team the player finished with.",
-      "done_when": "A random 2002-2004 spin usually offers 5 or more real named players (tests/wheel.py DEPTH check covers every year done so far), and tests/wheel.py still passes its difficulty targets."
+      "title": "73-9 depth part 5: role players for 2005-06 onward, real stat lines, real draft years",
+      "details": "(1) Real role players for every year from 2005-06 to 2024-25 (WX keys 2005-2024; about 30 team-seasons per year; format is in docs/DEVELOPING.md, check names against legends so nobody repeats and nobody sits on two teams in one year). Every one of those years is just as thin, about 2.5-3 real names per spin, so go three seasons at a time and extend the DEPTH check in tests/wheel.py to each new year (it covers 1990-2004 now). (2) Stat lines are still estimated from ratings (short guards show odd FG%, for example Michael Adams at 36%); use real per-season PPG/RPG/APG/FG% for the stars where you know them. (3) Rookie-deal tags use age 23 or younger as a stand-in (for the 2025-26 rosters and for WX rows); store real draft years. (4) Spin weighting favors team-seasons with more legends; check it still feels random once more seasons have real players. (5) Spot-check team-year assignments in the rows written from memory (1990-94, 2001 and 2002-04): a few mid-season trades sit with the team the player finished with (for example Jalen Rose and Donyell Marshall in Toronto, Stephen Jackson in Atlanta in 2003-04, Juwan Howard in Houston in 2004-05).",
+      "done_when": "A random 2005-2007 spin usually offers 5 or more real named players (tests/wheel.py DEPTH check covers every year done so far), and tests/wheel.py still passes its difficulty targets."
     },
     {
       "id": "nba-scoring",
@@ -143,6 +150,13 @@
       "title": "73-9: legends with no team stints never appear on the wheel",
       "details": "38 of the 266 legends have no row in WLG, so wLegends() skips them. Most retired before 1990 and do not matter, but Moses Malone (Atlanta 1990-91, Milwaukee 1991-93, Philadelphia 1993-94, San Antonio 1994-95) and Bernard King (Washington 1990-93) did play in the wheel's years, which is why 1990-91 spins for ATL and WAS often show no legends at all. Add their WLG rows (name|birth|prime|stints) and check that tests/wheel.py DEPTH still shows nobody twice in a roster (do not also list them in WX). Sidney Moncrief (Atlanta 1990-91) and Adrian Dantley are worth a look too. Also spot-check older WX rows: Juwan Howard sits on WAS2000 though he was traded to Dallas and then Denver around that time.",
       "done_when": "Moses Malone and Bernard King can show up on 1990-95 spins with sensible ratings for their age, and tests/wheel.py passes."
+    },
+    {
+      "id": "73-9-wrong-legend-stints",
+      "status": "todo",
+      "title": "73-9: a few legends have team stints shifted by a year",
+      "details": "Found while writing 2002-05 rows. In WLG, Metta World Peace is listed as IND:01-03 SAC:04-06, but he played for Indiana through 2005-06 (suspended all of 2004-05) and joined Sacramento in January 2006, so it should read about IND:01-05 SAC:05-06. Dikembe Mutombo is listed BKN:02-03 NYK:04-04 HOU:05-08 but played for New Jersey in 2002-03, New York in 2003-04 and Houston from 2004-05, so it should read BKN:02-02 NYK:03-03 HOU:04-08. Check a few other legends who changed teams between 2001 and 2006 the same way (Gary Payton, Karl Malone, Glenn Robinson, Antoine Walker is not a legend), and re-run tests/wheel.py (DEPTH checks nobody sits on two teams or twice in a roster).",
+      "done_when": "Metta World Peace and Dikembe Mutombo show up on the right teams in 2004-05 spins and tests/wheel.py passes."
     }
   ]
 }
