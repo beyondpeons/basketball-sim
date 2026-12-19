@@ -54,6 +54,13 @@
       "done_when": "A random 1990-91, 1991-92 or 2001-02 spin usually offers 5 or more real named players and tests/wheel.py still passes its difficulty targets."
     },
     {
+      "id": "warriors-73-9-pick-screen",
+      "status": "done",
+      "title": "73-9 pick screen like the owner's screenshots",
+      "details": "Shipped (Dec 19, 2026), from the owner's feedback and screenshots of the reference game: the five slot boxes (PG SG SF PF C) sit at the top under the sticky bar, the roster is one column per position, each card shows a labelled OVR, MPG, age and height, a labelled PPG/RPG/APG/FG% grid, price and % of cap, and one tap signs a player into his own position (owner's choice: 'Trae Young at PG, Klay at SG, ...'). If his slot is taken he goes to the open slot where he plays best and the card says so before you tap. Undo last signing until the next spin. Results show slot plus natural position, season and team, line, rating and price, and the best-squad number under the headline win %. Stat lines are still estimates from ratings, not real season numbers (see warriors-73-9-depth-5, item 2).",
+      "done_when": "Tapping a card signs him with no slot buttons, the roster shows in position columns, and tests/wheel.py passes."
+    },
+    {
       "id": "warriors-73-9-depth-4",
       "status": "done",
       "title": "73-9 depth part 4: role players for 2002-03 to 2004-05",
@@ -66,6 +73,13 @@
       "title": "73-9 depth part 5: role players for 2005-06 onward, real stat lines, real draft years",
       "details": "(1) Real role players for every year from 2005-06 to 2024-25 (WX keys 2005-2024; about 30 team-seasons per year; format is in docs/DEVELOPING.md, check names against legends so nobody repeats and nobody sits on two teams in one year). Every one of those years is just as thin, about 2.5-3 real names per spin, so go three seasons at a time and extend the DEPTH check in tests/wheel.py to each new year (it covers 1990-2004 now). (2) Stat lines are still estimated from ratings (short guards show odd FG%, for example Michael Adams at 36%); use real per-season PPG/RPG/APG/FG% for the stars where you know them. (3) Rookie-deal tags use age 23 or younger as a stand-in (for the 2025-26 rosters and for WX rows); store real draft years. (4) Spin weighting favors team-seasons with more legends; check it still feels random once more seasons have real players. (5) Spot-check team-year assignments in the rows written from memory (1990-94, 2001 and 2002-04): a few mid-season trades sit with the team the player finished with (for example Jalen Rose and Donyell Marshall in Toronto, Stephen Jackson in Atlanta in 2003-04, Juwan Howard in Houston in 2004-05).",
       "done_when": "A random 2005-2007 spin usually offers 5 or more real named players (tests/wheel.py DEPTH check covers every year done so far), and tests/wheel.py still passes its difficulty targets."
+    },
+    {
+      "id": "warriors-73-9-move-signed",
+      "status": "todo",
+      "title": "73-9: move or swap a signed player between slots",
+      "details": "With auto-slotting a second player at the same position goes to the nearest open slot, so an early signing can leave an awkward fit (a center at PF) that a later swap would fix. Let the player tap two filled slot boxes to swap them, free of charge, before the last signing. No pop-ups. Keep Undo working and re-run tests/wheel.py.",
+      "done_when": "Two filled slot boxes can be swapped, the fit rating updates, and tests/wheel.py passes."
     },
     {
       "id": "nba-scoring",
