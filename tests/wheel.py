@@ -52,6 +52,18 @@ EXTRAS = """()=>{const W=__G.w73,POS=['PG','SG','SF','PF','C'];const out={trials
  out.notes=n1;out.flag=n1.some(t=>/out of position at PG/.test(t)&&t.includes("O'Neal"));
  return out}"""
 
+# Auto-slotting: a player goes to his own position; if that is taken, to the open slot where he plays best.
+AUTO = """()=>{const W=__G.w73,POS=['PG','SG','SF','PF','C'];const out={bad:[]};
+ const R={slots:{PG:null,SG:null,SF:null,PF:null,C:null},bank:100};
+ for(const [t,y] of [['LAL',2000],['CHI',1996],['HOU',2018],['BOS',2008],['DEN',2023]]){
+  for(const p of W.wRoster(t,y)){if(W.wAutoSlot(R,p)!==p.pos)out.bad.push('own '+p.n+' '+p.pos+' -> '+W.wAutoSlot(R,p))}}
+ // with his own slot taken he goes to the open slot with the best fitted rating
+ const L=W.wRoster('LAL',2000),sh=L.find(p=>p.n==="Shaquille O'Neal");
+ R.slots.C={n:'x'};const q=W.wAutoSlot(R,sh);out.taken=q;
+ out.bestOf=POS.filter(x=>x!=='C').every(x=>W.wFitO(sh,q)>=W.wFitO(sh,x));
+ POS.forEach(x=>R.slots[x]={n:x});out.full=W.wAutoSlot(R,sh);
+ return out}"""
+
 # Daily board: same spins for the same date whatever you do, different on another date, and the best result of the day is kept.
 DAILY = """async()=>{const G=__G,A=G.ACT,K='bag-7390-v1',POS=['PG','SG','SF','PF','C'];window.__SYNC=true;const run=()=>JSON.parse(localStorage.getItem(K)).run;const out={};
  const seq=day=>{window.__W_DAY=day;A.w73open();A.w73daily();const s=[run().cur.join('')];for(let i=0;i<5;i++){A.w73respin();s.push(run().cur.join(''))}return s};
@@ -120,6 +132,9 @@ with sync_playwright() as p:
     check(tg['jordan95'] == 'MVP/Finals MVP/Scoring champ' and tg['hakeem93'] == 'MVP/Finals MVP/DPOY' and tg['shaq99'].startswith('MVP/Finals MVP'), f"award badges show on old seasons {tg['jordan95']} | {tg['hakeem93']}")
     check(tg['pippen95'] == 'All-NBA 1st' and tg['malone95'] == 'All-NBA 1st' and tg['howard95'] == 'All-NBA 3rd' and tg['mutombo97'] == 'DPOY/All-NBA 3rd' and tg['curry15'].startswith('MVP'), f"All-NBA team and DPOY badges {tg['pippen95']} | {tg['howard95']} | {tg['mutombo97']}")
 
+    au = pg.evaluate(AUTO)
+    check(not au['bad'] and au['taken'] != 'C' and au['bestOf'] and au['full'] is None, f"a signing goes to his own position, else the best open slot ({au['taken']} for a center) {au['bad'][:3]}")
+
     ex = pg.evaluate(EXTRAS)
     check(not ex['bad'], f"best-squad search matches brute force over {ex['trials']} spins ({ex['ms'] / ex['trials']:.0f} ms each) {ex['bad'][:2]}")
     check(ex['flag'] and len(ex['notes']) <= 5, f"fit notes flag a center at point guard {ex['notes'][:1]}")
@@ -137,7 +152,22 @@ with sync_playwright() as p:
         for c in pg.query_selector_all('.wcard:not(.off) .wmain'):
             pr = float(re.search(r'\$(\d+\.\d)M', c.inner_text()).group(1))
             if pr > bp and pr <= 25: bp = pr; best = c
-        best.click(); pg.wait_for_selector('.wslots .pchip'); pg.click('.wslots .pchip')
+        if i == 0:
+            cols = pg.eval_on_selector_all('.wcol', 'els=>els.map(e=>e.querySelector(".wch").innerText.split(/\\s/)[0])')
+            check(cols == ['PG', 'SG', 'SF', 'PF', 'C'] and pg.query_selector('.pchip') is None and pg.query_selector('select') is None, f'pick screen has one column per position and no slot buttons or dropdown {cols}')
+            colpos = best.evaluate("e=>e.closest('.wcol').querySelector('.wch').innerText.split(/\\s/)[0]")
+            r0 = pg.evaluate("()=>JSON.parse(localStorage.getItem('bag-7390-v1')).run")
+            best.click(); pg.wait_for_selector('[data-act=w73undo]')
+            r1 = pg.evaluate("()=>JSON.parse(localStorage.getItem('bag-7390-v1')).run")
+            check(r1['slots'][colpos] is not None and sum(v is not None for v in r1['slots'].values()) == 1, f'one tap signs him into his own position ({colpos})')
+            pg.click('[data-act=w73undo]'); pg.wait_for_selector('.wcard')
+            r2 = pg.evaluate("()=>JSON.parse(localStorage.getItem('bag-7390-v1')).run")
+            check(all(v is None for v in r2['slots'].values()) and r2['bank'] == r0['bank'] and r2['cur'] == r0['cur'], 'Undo gives back the slot, the money and the same roster')
+            best = None; bp = -1
+            for c in pg.query_selector_all('.wcard:not(.off) .wmain'):
+                pr = float(re.search(r'\$(\d+\.\d)M', c.inner_text()).group(1))
+                if pr > bp and pr <= 25: bp = pr; best = c
+        best.click()
         if i < 4: pg.wait_for_selector('[data-act=w73spin]'); pg.click('[data-act=w73spin]')
     pg.wait_for_selector('.verdict', timeout=30000)
     txt = pg.inner_text('main')
